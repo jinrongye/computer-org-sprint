@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>计算机组成原理 · 闭卷 90+ 冲刺讲义</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="btnMenu" aria-label="打开目录">☰</button>
+    <div class="brand">
+      计算机组成原理
+      <span class="brand-badge">闭卷 90+ 冲刺</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="tool-btn" id="btnCloze" title="一键遮盖所有采分关键词与公式进行闭卷默写">🧠 闭卷遮罩</button>
+    <button class="tool-btn" id="btnFocus" title="隐藏铺垫段落，只看高频核心">⚡ 只看重点</button>
+    <button class="tool-btn" id="btnToggleSolutions" title="一键展开或收起当前模块全部题解">📖 展开解析</button>
+    <button class="tool-btn" id="btnTheme" title="切换护眼浅色/夜间深色">🌙 夜间</button>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="progress-card">
+      <div class="progress-head">
+        <span>学习总进度</span>
+        <span id="progressText">0 / 8 模块 (0%)</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="exam-meta">
+        📅 12月30日(周三) 上午第二大节 · A107<br>
+        📝 闭卷（可带普通计算器）· 目标卷面 85+<br>
+        📊 选择15 + 填空15 + 简答30 + 计算40
+      </div>
+    </div>
+
+    <div class="nav-group-title">Day 1 · 底层急救 + 第6章运算 (4h)</div>
+    <div class="nav-item" data-target="mod0">
+      <input type="checkbox" aria-label="完成模块0">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 0 · 二进制与四码底层急救</div>
+        <div class="nav-sub">40 min · 例6.11 + 补码本质 + Q11</div>
+      </div>
+    </div>
+    <div class="nav-item" data-target="mod1">
+      <input type="checkbox" aria-label="完成模块1">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 1 · 浮点表示与补码浮点加减</div>
+        <div class="nav-sub">70 min · 例6.13/14/27 + 3变式 + Q12</div>
+      </div>
+    </div>
+    <div class="nav-item" data-target="mod2">
+      <input type="checkbox" aria-label="完成模块2">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 2 · 原码一位乘 &amp; 加减交替除</div>
+        <div class="nav-sub">130 min · 老师严格式 + 4变式 + Q13-15</div>
+      </div>
+    </div>
+
+    <div class="nav-group-title">Day 2 · 第4/7/8章核心计算 (4h)</div>
+    <div class="nav-item" data-target="mod3">
+      <input type="checkbox" aria-label="完成模块3">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 3 · 汉明码纠错 &amp; Cache 映射</div>
+        <div class="nav-sub">95 min · 例4.4/4.5/4.7/4.8 + 5变式</div>
+      </div>
+    </div>
+    <div class="nav-item" data-target="mod4">
+      <input type="checkbox" aria-label="完成模块4">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 4 · 指令格式 &amp; 8大寻址 EA</div>
+        <div class="nav-sub">80 min · 例7.1/7.16 + 还原Q17 + 2变式</div>
+      </div>
+    </div>
+    <div class="nav-item" data-target="mod5">
+      <input type="checkbox" aria-label="完成模块5">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 5 · 指令流水线 &amp; 中断屏蔽字</div>
+        <div class="nav-sub">65 min · 4问原型 + 不等长 + 例8.2</div>
+      </div>
+    </div>
+
+    <div class="nav-group-title">Day 3 · 60分选填简答闭卷总攻 (4h)</div>
+    <div class="nav-item" data-target="mod6">
+      <input type="checkbox" aria-label="完成模块6">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 6 · 官方 24 道简答题原理背诵库</div>
+        <div class="nav-sub">150 min · 5大脉络 + 遮罩默写 + 进度追踪</div>
+      </div>
+    </div>
+    <div class="nav-item" data-target="mod7">
+      <input type="checkbox" aria-label="完成模块7">
+      <div class="nav-link-body">
+        <div class="nav-title">模块 7 · 8大易混对比 + 选填45问自测</div>
+        <div class="nav-sub">90 min · 15选+30填 + 考前30分钟速刷</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="content-wrap">
+      <section class="hero">
+        <h1>《计算机组成原理》闭卷 90+ 极限冲刺讲义</h1>
+        <p>唐朔飞教材 · 郝晓辉 2026 期末体系｜零基础手把手讲透底层原理，全计算题 Python 逐拍验算，内置闭卷遮罩默写与闪卡自测。</p>
+        <div class="hero-tags">
+          <span class="hero-tag">选择 15×1 = 15分</span>
+          <span class="hero-tag">填空 15×1 = 15分</span>
+          <span class="hero-tag">简答 5×6 = 30分</span>
+          <span class="hero-tag">计算 4×10 = 40分</span>
+          <span class="hero-tag">可带普通计算器</span>
+          <span class="hero-tag">目标卷面 85+ / 总评 90+</span>
+        </div>
+      </section>
+
+      <!-- ===================== 模块 0 ===================== -->
+      <section class="module-section active" id="mod0">
+        <div class="module-header">
+          <div class="module-kicker">DAY 1 · 模块 0（预计 40 分钟）</div>
+          <h2>零基础底层急救：二进制、进制转换与四码本质</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：填空必考真值范围 + 简答 Q11 + 第6章全部计算地基</span>
+            <span>📍 母本：PPT 例 6.11 &amp; 简答 Q11</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>0.1 为什么学完这一节，第 6 章就不用死背了？</h3>
+          <p class="bg-detail">计算机硬件里只有「高电平 1」和「低电平 0」，没有天然的负号、小数点或减法器。所有看似复杂的原码、反码、补码、移码，本质上都是在用纯 0/1 比特解决两件事：<strong>① 表示正负数</strong>；<strong>② 把减法变成加法，让电路更简单</strong>。</p>
+
+          <div class="box box-blue">
+            <div class="box-title">🔵 必备基本功 1：二进制位权速查（整数 &amp; 小数）</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>位权</th><th>$2^7$</th><th>$2^6$</th><th>$2^5$</th><th>$2^4$</th><th>$2^3$</th><th>$2^2$</th><th>$2^1$</th><th>$2^0$</th><th>$2^{-1}$</th><th>$2^{-2}$</th><th>$2^{-3}$</th><th>$2^{-4}$</th><th>$2^{-5}$</th><th>$2^{-6}$</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>十进制</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td><td>0.5</td><td>0.25</td><td>0.125</td><td>0.0625</td><td>0.03125</td><td>0.015625</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><strong>十进制整数转二进制（拼凑法最快）</strong>：例如 $58 = 32 + 16 + 8 + 2 = 2^5 + 2^4 + 2^3 + 2^1 \implies (111010)_2$。</li>
+              <li><strong>二进制与十六进制互转（4 位一组 8421）</strong>：例如 <code>0x123456</code> 直接按每 1 位拆成 4 位二进制：<code>0001 0010 0011 0100 0101 0110</code>（Cache 映射题秒杀工具！）。</li>
+              <li><strong>分数转二进制小数</strong>：如 $\frac{19}{128} = \frac{16+2+1}{2^7} = 2^{-3}+2^{-6}+2^{-7} = (0.0010011)_2$（把分子拆成 2 的幂，分母是 $2^7$ 就右移 7 位，零失误！）。</li>
+            </ul>
+          </div>
+
+          <div class="box box-blue">
+            <div class="box-title">🔵 必备基本功 2：1 分钟用“时钟”彻底搞懂补码（Q11 底层逻辑）</div>
+            <p class="bg-detail">想象一个 12 小时的钟表（模 $M = 12$）：现在 10 点，想退回 3 小时（$10 - 3 = 7$），除了逆时针拨 3 格，也可以<strong>顺时针拨 9 格</strong>（$10 + 9 = 19 \equiv 7 \pmod{12}$）。在这里，<strong>$+9$ 就是 $-3$ 在模 12 下的“补数”</strong>！</p>
+            <ul>
+              <li>对于 8 位机器数（模 $2^8 = 256$）：负数 $-x$ 的补码就是 $256 - x = (255 - x) + 1$。因为 $255 = (11111111)_2$，所以 $255 - x$ 正好就是<strong>按位取反</strong>，再加 1 就是<mark class="kw">反码末位加 1</mark>！</li>
+              <li><strong>四码编码规则总口诀</strong>：
+                <ul>
+                  <li><mark class="kw">正数：原码 = 反码 = 补码</mark>（符号位为 <code>0</code>，数值位照抄）。</li>
+                  <li><mark class="kw">负数原码</mark>：符号位为 <code>1</code>，数值位为绝对值。</li>
+                  <li><mark class="kw">负数反码</mark>：符号位保持 <code>1</code> 不变，数值位<strong>按位取反</strong>。</li>
+                  <li><mark class="kw">负数补码</mark>：<strong>反码末位加 1</strong>（快速口算技巧：<mark class="kw">从右往左找到第一个 1，这个 1 及右边照抄，它左边（不含符号位）全部取反</mark>！）。</li>
+                  <li><mark class="kw">移码</mark>（专用于浮点阶码）：<span class="cloze">补码的符号位取反</span>（即 $[x]_\text{移} = 2^n + x$，好处是机器数越大真值越大，直接比大小）。</li>
+                </ul>
+              </li>
+              <li><strong>神级操作：已知 $[y]_\text{补}$，求 $[-y]_\text{补}$（求补运算）</strong>：<mark class="kw">连同符号位一起按位取反，末位加 1</mark>！（原码加减交替除法、浮点对阶减法每题必用！）</li>
+            </ul>
+          </div>
+
+          <div class="box box-red">
+            <div class="box-title">🔴 考场高频填空暗坑：0 的表示与“多出来的最小值”</div>
+            <ul>
+              <li><strong>原码与反码</strong>：存在 <code>+0</code> 和 <code>-0</code> <strong>两种表示</strong>（8位原码：<code>00000000</code> 和 <code>10000000</code>；8位反码：<code>00000000</code> 和 <code>11111111</code>）。</li>
+              <li><strong>补码与移码</strong>：<mark class="kw">0 的表示唯一</mark>（8位补码 <code>00000000</code>；8位移码 <code>10000000</code>）。原本浪费在 <code>-0</code> 的那个编码 <code>10000000</code>，在补码中被用来表示 <span class="cloze">-128</span>（定点小数中表示 <span class="cloze">-1</span>），因此补码的负数范围比正数<strong>多 1 个</strong>！</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>0.2 必考母题与同源变式（填空/大题高频）</h3>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型题</span> 例 6.11 · 8 位机器数四种码制真值范围</div>
+            <p>设机器数字长为 8 位（其中 1 位为符号位）。对于整数，当其分别代表无符号数、原码、补码和反码时，对应的真值范围各为多少？</p>
+            <details class="solution">
+              <summary>查看完整标准对照表与 $n$ 位通式</summary>
+              <div class="solution-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>二进制代码</th><th>无符号数真值</th><th>原码真值</th><th>补码真值</th><th>反码真值</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><code>00000000</code></td><td>0</td><td>+0</td><td>0</td><td>+0</td></tr>
+                      <tr><td><code>00000001</code></td><td>1</td><td>+1</td><td>+1</td><td>+1</td></tr>
+                      <tr><td><code>01111111</code></td><td>127</td><td>+127</td><td>+127</td><td>+127</td></tr>
+                      <tr><td><code>10000000</code></td><td>128</td><td>-0</td><td><strong>-128</strong></td><td>-127</td></tr>
+                      <tr><td><code>10000001</code></td><td>129</td><td>-1</td><td>-127</td><td>-126</td></tr>
+                      <tr><td><code>11111110</code></td><td>254</td><td>-126</td><td>-2</td><td>-1</td></tr>
+                      <tr><td><code>11111111</code></td><td>255</td><td>-127</td><td>-1</td><td>-0</td></tr>
+                      <tr><td><strong>8位整数范围</strong></td><td><span class="cloze">$0 \sim 255$</span></td><td><span class="cloze">$-127 \sim +127$</span></td><td><span class="cloze">$-128 \sim +127$</span></td><td><span class="cloze">$-127 \sim +127$</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><strong>闭卷必背通式（设字长为 $n+1$ 位，含 1 位符号位 + $n$ 位数值位）</strong>：</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th>数制类型</th><th>原码 / 反码</th><th>补码</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>定点整数（$n$ 位数值）</td><td><span class="cloze">$-(2^n-1) \sim +(2^n-1)$</span></td><td><span class="cloze">$-2^n \sim +(2^n-1)$</span></td></tr>
+                      <tr><td>定点小数（$n$ 位数值）</td><td><span class="cloze">$-(1-2^{-n}) \sim +(1-2^{-n})$</span></td><td><span class="cloze">$-1 \sim +(1-2^{-n})$</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-var">同源变式 1</span> 16 位整数 &amp; 8 位定点小数范围</div>
+            <p>(1) 16 位机器数（含 1 位符号位）表示定点整数时，原码和补码的范围各是多少？<br>(2) 8 位机器数（1 位符号位 + 7 位尾数）表示定点小数时，补码的真值范围是多少？<code>1.0000000</code> 代表什么真值？</p>
+            <details class="solution">
+              <summary>查看精确答案</summary>
+              <div class="solution-body">
+                <ol>
+                  <li>16 位含 1 位符号位，则数值位 $n = 15$，$2^{15} = 32768$：
+                    <ul>
+                      <li>原码整数范围：$-32767 \sim +32767$（即 $-(2^{15}-1) \sim +(2^{15}-1)$）；</li>
+                      <li>补码整数范围：$-32768 \sim +32767$（即 $-2^{15} \sim +(2^{15}-1)$）；</li>
+                      <li>若为无符号 16 位整数：$0 \sim 65535$（即 $0 \sim 2^{16}-1$）。</li>
+                    </ul>
+                  </li>
+                  <li>8 位定点小数（$n = 7$）：
+                    <ul>
+                      <li>补码真值范围：$-1 \sim +(1 - 2^{-7})$，即 $-1 \sim +\frac{127}{128}$；</li>
+                      <li><code>1.0000000</code> 在定点小数补码中代表真值 <strong>$-1$</strong>（注意：原码不能表示 $-1$，但补码可以！）。</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-var">同源变式 2</span> 快速求补码与求补实战</div>
+            <p>设字长为 8 位（含 1 位符号位），写出 $x = -45$、$y = -0.6875$ 的原码、反码、补码，并由 $[y]_\text{补}$ 直接求 $[-y]_\text{补}$。</p>
+            <details class="solution">
+              <summary>查看逐步演算</summary>
+              <div class="solution-body">
+                <ol>
+                  <li>$x = -45$：$45 = 32 + 8 + 4 + 1 = (0101101)_2$
+                    <ul>
+                      <li>$[x]_\text{原} = 1,0101101$；$[x]_\text{反} = 1,1010010$；$[x]_\text{补} = 1,1010011$。</li>
+                      <li>验算（从右往左第 1 个 1 照抄，左面除符号位取反）：<code>010110[1]</code> $\to$ <code>101001[1]</code>，加上符号位 <code>1</code> 得 <code>1,1010011</code>，秒杀！</li>
+                    </ul>
+                  </li>
+                  <li>$y = -0.6875 = -\frac{11}{16} = -(0.5 + 0.125 + 0.0625) = -(0.1011000)_2$
+                    <ul>
+                      <li>$[y]_\text{原} = 1.1011000$；$[y]_\text{反} = 1.0100111$；$[y]_\text{补} = 1.0101000$。</li>
+                      <li>连同符号位取反加 1 求 $[-y]_\text{补}$：<code>1.0101000</code> 取反得 <code>0.1010111</code>，末位加 1 得 <code>0.1011000</code>（正好等于 $+0.6875$，验算无误！）。</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 模块 1 ===================== -->
+      <section class="module-section" id="mod1">
+        <div class="module-header">
+          <div class="module-kicker">DAY 1 · 模块 1（预计 70 分钟）</div>
+          <h2>第 6 章核心 A：浮点表示与补码浮点加减法</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：概念高频填空 + 浮点编码 + 补码浮点加减计算大题</span>
+            <span>📍 母本：PPT 24位练习、例 6.13/6.14、例 6.27 + Q12</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1.1 浮点数本质、精度与范围、规格化铁律</h3>
+          <div class="box box-blue">
+            <div class="box-title">🔵 浮点数结构与核心概念（选择/填空/简答 Q12 必考）</div>
+            <div class="math-scroll">$$N = S \times r^j \quad (\text{亦写作 } N = M \times r^E)$$</div>
+            <ul>
+              <li>$S$（或 $M$）为<mark class="kw">尾数</mark>（定点小数），$j$（或 $E$）为<mark class="kw">阶码</mark>（定点整数），$r$ 为<mark class="kw">基数</mark>（通常 $r = 2$）。</li>
+              <li><strong>考场黄金结论</strong>：<mark class="kw">阶码的位数决定浮点数的表示范围，尾数的有效位数决定浮点数的表示精度</mark>！（字长固定时，范围和精度此消彼长。）</li>
+              <li><strong>什么是规格化？（目的：保留最多有效数字，提高精度）</strong>：当基数 $r = 2$ 时，要求尾数满足 $\frac{1}{2} \le |S| < 1$（补码负数含 $-1$）：
+                <ul>
+                  <li><strong>原码规格化</strong>：最高数值位必为 <code>1</code>，即 <span class="cloze"><code>0.1xxx</code> 或 <code>1.1xxx</code></span>；</li>
+                  <li><strong>补码规格化（极高频！）</strong>：<mark class="kw">符号位与最高数值位相异</mark>，即正数 <span class="cloze"><code>0.1xxx</code></span>（双符号 <code>00.1xxx</code>），负数 <span class="cloze"><code>1.0xxx</code></span>（双符号 <code>11.0xxx</code>）。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型题</span> 24 位浮点数最大精度设计 &amp; 例 6.14 / 例 6.13</div>
+            <p><strong>题 A（PPT 6.2 练习）</strong>：设机器数字长为 24 位，欲表示 $\pm 3$ 万的十进制数，试问在保证数的最大精度的前提下，除阶符、数符各取 1 位外，阶码、尾数各取几位？</p>
+            <p><strong>题 B（PPT 例 6.14）</strong>：将 $-58$ 表示成二进制定点数和浮点数，并写出它在定点机和浮点机中的原/反/补码及「阶移、尾补」形式。其中数值部分均取 10 位，数符 1 位，浮点数阶码取 5 位（含 1 位阶符）。</p>
+            <p><strong>题 C（PPT 例 6.13）</strong>：同上格式，将 $+\frac{19}{128}$ 写出定点机和浮点机中的原/反/补码。</p>
+            <details class="solution">
+              <summary>查看完整解答</summary>
+              <div class="solution-body">
+                <p><strong>【题 A 解】</strong></p>
+                <ol>
+                  <li>要表示 $\pm 30000$，查 $2$ 的幂：$2^{14} = 16384 < 30000 < 32768 = 2^{15}$，因此至少需要 $2^{15} \times (0.1\dots)$ 才能覆盖 $\pm 30000$，即阶码最大需能表示 <strong>$15$</strong>。</li>
+                  <li>用 $m$ 位阶码数值位表示正整数 $15$：$2^m - 1 \ge 15 \implies m \ge 4$。</li>
+                  <li>为了<strong>保证最大精度</strong>，尾数要尽量长，故阶码取最小可行位数 <mark class="kw">$m = 4$ 位</mark>；总长 24 位减去阶符 1、数符 1、阶码 4，得尾数 <mark class="kw">$n = 24 - 1 - 1 - 4 = 18$ 位</mark>。</li>
+                </ol>
+                <hr>
+                <p><strong>【题 B 解：$x = -58$】</strong></p>
+                <ul>
+                  <li>二进制：$x = -(111010)_2$；定点整数：$x = -0000111010$；规格化浮点：$x = -(0.1110100000) \times 2^{+110}$（小数点左移 6 位，阶码 $+6 = +0110_2$）。</li>
+                  <li><strong>定点机</strong>（1 位符 + 10 位数值）：$[x]_\text{原} = 1,0000111010$；$[x]_\text{反} = 1,1111000101$；$[x]_\text{补} = 1,1111000110$。</li>
+                  <li><strong>浮点机</strong>（阶码 1 符 + 4 数；尾数 1 符 + 10 数）：
+                    <ul>
+                      <li>$[x]_\text{原} = 0,0110;\ 1.1110100000$</li>
+                      <li>$[x]_\text{反} = 0,0110;\ 1.0001011111$</li>
+                      <li>$[x]_\text{补} = 0,0110;\ 1.0001100000$</li>
+                      <li>$[x]_\text{阶移,尾补} = \mathbf{1,0110};\ 1.0001100000$（移码 = 阶码补码符号位取反！）</li>
+                    </ul>
+                  </li>
+                </ul>
+                <hr>
+                <p><strong>【题 C 解：$x = +\frac{19}{128}$】</strong></p>
+                <ul>
+                  <li>$19 = 16 + 2 + 1$，除以 $2^7$ 得 $x = +0.0010011$；规格化浮点：$x = +0.1001100000 \times 2^{-10}$（小数点右移 2 位，阶码 $-2 = -0010_2$）。</li>
+                  <li><strong>定点机</strong>（正数三码同）：$[x]_\text{原} = [x]_\text{反} = [x]_\text{补} = 0.0010011000$。</li>
+                  <li><strong>浮点机</strong>（阶码 $-2$：原 <code>1,0010</code>、反 <code>1,1101</code>、补 <code>1,1110</code>）：
+                    <ul>
+                      <li>$[x]_\text{原} = 1,0010;\ 0.1001100000$</li>
+                      <li>$[x]_\text{反} = 1,1101;\ 0.1001100000$</li>
+                      <li>$[x]_\text{补} = 1,1110;\ 0.1001100000$</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>1.2 补码浮点加减法：五步标准模板（必考大题热门）</h3>
+          <div class="box box-blue">
+            <div class="box-title">🔵 五步铁律（用双符号位，全程零失误）</div>
+            <ol>
+              <li><strong>对阶（<mark class="kw">小阶向大阶看齐</mark>）</strong>：计算 $[\Delta j]_\text{补} = [j_x]_\text{补} + [-j_y]_\text{补}$。
+                <ul>
+                  <li>为什么小阶向大阶看齐？因为大阶向小阶看齐要左移尾数，会把最高有效位挤掉造成致命错误；小阶向大阶只需<strong>尾数算术右移 $|\Delta j|$ 位，阶码加 $|\Delta j|$</strong>（只丢最低位，精度损失最小）。</li>
+                  <li><strong>算术右移口诀</strong>：正数左补 <code>0</code>，负数补码左补 <code>1</code>！</li>
+                </ul>
+              </li>
+              <li><strong>尾数求和</strong>：用<strong>双符号位补码</strong>相加 $[S_x]_\text{补} + [S_y]_\text{补}'$（减法就加 $[-S_y]_\text{补}'$）。</li>
+              <li><strong>规格化</strong>：
+                <ul>
+                  <li><strong>右规</strong>：若双符号位为 <span class="cloze"><code>01</code> 或 <code>10</code></span>（尾数假溢出），尾数<strong>右移 1 位</strong>（保留第一符号位，第二符号位移入最高数值位），<strong>阶码加 1</strong>；</li>
+                  <li><strong>左规</strong>：若双符号位为 <code>00.0...</code> 或 <code>11.1...</code>（符号位与最高数值位相同），尾数连续<strong>左移</strong>（低位补 <code>0</code>）直到变为 <code>00.1...</code> 或 <code>11.0...</code>，每左移 1 位<strong>阶码减 1</strong>。</li>
+                </ul>
+              </li>
+              <li><strong>舍入</strong>：对阶或右规丢掉低位时按题目要求处理（① <strong>0 舍 1 入法</strong>：移出最高位为 1 则末位加 1，若再次溢出则再右规一次；② <strong>恒置 1 法</strong>：只要丢过位就把末位直接置 1）。</li>
+              <li><strong>阶码溢出判断</strong>：看最终阶码的双符号位 —— <span class="cloze"><code>01</code> 为阶码上溢（机器停机中断）；<code>10</code> 为阶码下溢（按机器零处理）</span>；<code>00</code> / <code>11</code> 正常！</li>
+            </ol>
+          </div>
+
+          <div class="box box-red">
+            <div class="box-title">🔴 纠偏提醒：PPT 例 6.27 vs 课本第 3 版例 6.29</div>
+            <p>郝老师 PPT 例 6.27 规定「除阶符、数符外，阶码取 3 位，<strong>尾数取 6 位</strong>」（原尾数 4 位后补 2 个 0，所以对阶右移 1 位不丢失精度），而课本第 3 版例 6.29 尾数仅 4 位。考试务必看清题干给的阶码和尾数位数！</p>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型题</span> 例 6.27 · 补码浮点加法（右规示范）</div>
+            <p>已知 $x = 0.1101 \times 2^{10}$，$y = 0.1011 \times 2^{01}$，求 $x + y$（除阶符、数符外，阶码取 3 位，尾数取 6 位，采用双符号位补码运算）。</p>
+            <details class="solution">
+              <summary>查看完整五步 Python 验算解答</summary>
+              <div class="solution-body">
+                <p><strong>前置编码（阶码双符+3位，尾数双符+6位）</strong>：</p>
+                <ul>
+                  <li>$[x]_\text{补} = 00,010;\ 00.110100$</li>
+                  <li>$[y]_\text{补} = 00,001;\ 00.101100$</li>
+                </ul>
+                <p><strong>① 对阶</strong>：</p>
+                <div class="math-scroll">$$[\Delta j]_\text{补} = [j_x]_\text{补} + [-j_y]_\text{补} = 00,010 + 11,111 = 00,001 \quad (\Delta j = +1 > 0)$$</div>
+                <p>说明 $j_y < j_x$，小阶向大阶看齐：$S_y$ 算术右移 1 位，$j_y$ 加 1：</p>
+                <div class="math-scroll">$$[y]_\text{补}' = 00,010;\ 00.010110$$</div>
+                <p><strong>② 尾数求和</strong>：</p>
+                <div class="math-scroll">$$[S_x]_\text{补} + [S_y]_\text{补}' = 00.110100 + 00.010110 = \mathbf{01}.001010$$</div>
+                <p><strong>③ 规格化（右规）</strong>：双符号位为 <code>01</code>，尾数溢出需右规！尾数右移 1 位得 <code>00.100101</code>（丢弃的最低位为 0，无需进位），阶码加 1 得 $00,010 + 00,001 = 00,011$。</p>
+                <p><strong>④ 舍入与溢出判断</strong>：移出位为 <code>0</code> 无舍入；阶码双符号位为 <code>00</code>，无溢出。</p>
+                <p><strong>⑤ 最终结果</strong>：$[x+y]_\text{补} = 00,011;\ 00.100101$，故真值 <strong>$x + y = +0.100101 \times 2^{11}$</strong>。</p>
+                <p><em>（十进制验算：$x = \frac{13}{16}\times 4 = 3.25$，$y = \frac{11}{16}\times 2 = 1.375$，$x+y = 4.625$；结果 $\frac{37}{64}\times 8 = 4.625$，100% 精确！）</em></p>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-var">同源变式 1</span> 异号相加触发「连续左规 2 位」（负尾数规格化必练！）</div>
+            <p>已知 $x = 0.1010 \times 2^{01}$，$y = -0.1101 \times 2^{01}$，阶码 3 位、尾数 6 位（均不含双符号位），用补码浮点运算求 $x + y$。</p>
+            <details class="solution">
+              <summary>查看逐步验算解答</summary>
+              <div class="solution-body">
+                <p><strong>前置编码</strong>：$[x]_\text{补} = 00,001;\ 00.101000$；$[y]_\text{补} = 00,001;\ 11.001100$（注意 $-0.110100$ 的补码为 <code>11.001100</code>）。</p>
+                <p><strong>① 对阶</strong>：$j_x = j_y = +1$，阶差 $\Delta j = 0$，无需对阶。</p>
+                <p><strong>② 尾数求和</strong>：$00.101000 + 11.001100 = 11.110100$。</p>
+                <p><strong>③ 规格化（左规）</strong>：双符号位 <code>11</code> 与最高数值位 <code>1</code> <strong>相同</strong>，非规格化！必须左移直到变为 <code>11.0...</code>：</p>
+                <ul>
+                  <li>左移 1 位：<code>11.101000</code>，阶码减 1 得 $00,000$（仍未规格化）；</li>
+                  <li>左移 2 位：<code>11.010000</code>，阶码再减 1 得 $11,111$（即 $-1$，此时符号位 <code>1</code> 与最高数值位 <code>0</code> 相异，规格化完成！）。</li>
+                </ul>
+                <p><strong>④ 溢出判断</strong>：阶码双符号位 <code>11</code>，无溢出。</p>
+                <p><strong>⑤ 最终结果</strong>：$[x+y]_\text{补} = 11,111;\ 11.010000$。把尾数补码 <code>1.010000</code> 还原为原码得 <code>-0.110000</code>，故真值 <strong>$x + y = -0.110000 \times 2^{-01}$</strong>（十进制 $-\frac{3}{4}\times \frac{1}{2} = -0.375$，验算 $(10-13)/16 \times 2 = -3/8 = -0.375$）。</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-var">同源变式 2</span> 异阶异号：负数尾数「算术右移对阶」+ 左规 1 位</div>
+            <p>已知 $x = 0.1100 \times 2^{11}$，$y = -0.1010 \times 2^{10}$，阶码 3 位、尾数 6 位（双符号位），求 $x + y$。</p>
+            <details class="solution">
+              <summary>查看逐步验算解答</summary>
+              <div class="solution-body">
+                <p><strong>前置编码</strong>：$[x]_\text{补} = 00,011;\ 00.110000$；$[y]_\text{补} = 00,010;\ 11.011000$。</p>
+                <p><strong>① 对阶</strong>：$[\Delta j]_\text{补} = 00,011 + 11,110 = 00,001$（$+1$）。小阶 $y$ 向大阶看齐，尾数<strong>算术右移 1 位（负数左补 1！）</strong>：</p>
+                <p>$[y]_\text{补}' = 00,011;\ \mathbf{11.1}01100$（⚠️ 千万别补成 0！补成 0 会变成正数！）。</p>
+                <p><strong>② 尾数求和</strong>：$00.110000 + 11.101100 = 00.011100$（最高位进位自然丢弃）。</p>
+                <p><strong>③ 左规</strong>：<code>00.011100</code> 左移 1 位得 <code>00.111000</code>，阶码减 1 得 $00,010$。</p>
+                <p><strong>④ 结果</strong>：$[x+y]_\text{补} = 00,010;\ 00.111000$，真值 <strong>$+0.111000 \times 2^{10}$</strong>（十进制 $3.5$，验算 $\frac{12}{16}\times 8 - \frac{10}{16}\times 4 = 6 - 2.5 = 3.5$）。</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-boss">90+ 压轴变式 3</span> 右规触发「阶码上溢」判别</div>
+            <p>已知 $x = 0.1111 \times 2^{111}$，$y = 0.1101 \times 2^{111}$，阶码数值位 3 位、尾数 6 位（均用双符号位补码），求 $x + y$ 并判断是否溢出。</p>
+            <details class="solution">
+              <summary>查看逐步验算解答</summary>
+              <div class="solution-body">
+                <ol>
+                  <li>$[x]_\text{补} = 00,111;\ 00.111100$，$[y]_\text{补} = 00,111;\ 00.110100$（阶码均已达 3 位正最大 $+7$）。</li>
+                  <li>对阶：$\Delta j = 0$。尾数求和：$00.111100 + 00.110100 = \mathbf{01}.110000$。</li>
+                  <li>右规：尾数右移 1 位得 $00.111000$，阶码加 1：$00,111 + 00,001 = \mathbf{01},000$。</li>
+                  <li><strong>溢出判定</strong>：阶码双符号位为 <code>01</code>，发生<strong>阶码上溢</strong>！机器应发出溢出中断信号，无法用该格式正常表示结果（真值为 $224$，超过最大正数 $(1-2^{-6})\times 2^7 < 128$）。</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 模块 2 ===================== -->
+      <section class="module-section" id="mod2">
+        <div class="module-header">
+          <div class="module-kicker">DAY 1 · 模块 2（预计 130 分钟 · 40分计算题头号硬骨头）</div>
+          <h2>第 6 章核心 B：原码一位乘 &amp; 原码加减交替除（严守老师答题格式）</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：10分计算必考大头 + 简答 Q13/Q14/Q15</span>
+            <span>📍 母本：《乘法除法习题答题格式.pdf》+ PPT 例 6.21 / 例 6.25</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2.1 原码一位乘法：底层原理 + 老师手写标准答题格式</h3>
+          <div class="box box-blue">
+            <div class="box-title">🔵 底层原理与 5 条铁律（覆盖简答 Q13）</div>
+            <p class="bg-detail">二进制乘法其实就是“移位 + 加法”：乘数某一位是 1 就加被乘数，是 0 就加 0。为了不让硬件准备 $2n$ 位加法器，计算机把部分积初态置 0，每次<strong>加完后把“部分积 + 乘数”拼接在一起整体逻辑右移 1 位</strong>：乘数用完的最低位被挤出丢掉，部分积移出的最低位刚好钻进乘数空出来的最高位！最后拼起来就是精确的 $2n$ 位乘积。</p>
+            <ol>
+              <li><mark class="kw">符号位单独异或</mark>：$x_0 \oplus y_0$（同号为 0，异号为 1）；</li>
+              <li><mark class="kw">数值位取绝对值相乘</mark>：$x^* \cdot y^*$；</li>
+              <li><strong>前置必写步数声明</strong>：设数值位为 $n$ 位，则共 <mark class="kw">加 $n$ 次、逻辑右移 $n$ 次</mark>（用移位次数判结束）；</li>
+              <li><strong>单步操作</strong>：看乘数<strong>当前最低位</strong>（加下划线），为 <code>1</code> 则部分积 $+x^*$，为 <code>0</code> 则 $+0$；随后部分积与乘数整体<mark class="kw">逻辑右移 1 位</mark>（部分积最高位补 <code>0</code>，最低位移入乘数最高位）；</li>
+              <li><strong>防丢进位红线</strong>：部分积相加可能出现 <code>1.xxxx</code>（小数点前变成 1），这是正常进位！逻辑右移 1 位后，那个 <code>1</code> 移到小数点后第一位变成 <code>0.1xxx</code>，<strong>绝不能丢掉</strong>！</li>
+            </ol>
+          </div>
+
+          <div class="box box-red">
+            <div class="box-title">🔴 《乘法除法习题答题格式.pdf》考场严守清单（防扣步骤分！）</div>
+            <ul>
+              <li><strong>开头 3 行必须写齐</strong>：① <code>x·y = (x₀ ⊕ y₀) x*·y*</code>；② <code>x₀ ⊕ y₀ = ...，下面求 x*·y*</code>；③ <code>先判断 n = ...，加 ... 次，右移 ... 次</code>。</li>
+              <li><strong>三列表头固定为</strong>：<code>部分积 | 乘数 | 说明</code>（⚠️ 注意不是“余数”！）；乘数每次参与判断的最低位<strong>加下划线</strong>；说明栏写 <code>→1，得 z₁</code>、<code>+1·x*</code> 或 <code>+0·x*</code>。</li>
+              <li><strong>结尾 2 行必须写齐</strong>：<code>x*·y* = 0.xxx...</code> 和 <code>[x·y]原 = 符号.xxx...</code>。</li>
+            </ul>
+          </div>
+
+          <div class="box box-purple">
+            <div class="box-title">🟣 考场普通计算器 10 秒验算神技（保证 10 分一分不丢！）</div>
+            <p>算完二进制乘积后，用计算器直接把二进制换算成分数验算：例如 $x^* = 0.110111 = \frac{32+16+4+2+1}{64} = \frac{55}{64}$，$y^* = 0.101110 = \frac{46}{64}$。计算器按 <code>55 × 46 = 2530</code>！然后把你算出来的 12 位结果 <code>100111100010</code> 转十进制：$2048+256+128+64+32+2 = 2530$ —— <strong>完全一致，稳拿满分！</strong></p>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">答题格式 PDF 习题 1</span> 原码一位乘完整像素级示范（$n=6$）</div>
+            <p>已知 $x = 0.110111$，$y = -0.101110$，用原码一位乘求 $[x \cdot y]_\text{原}$。</p>
+            <details class="solution" open>
+              <summary>查看 100% 对齐老师手写 PDF 的标准格式表（Python 逐拍验算）</summary>
+              <div class="solution-body">
+                <p><strong>解：</strong>$x \cdot y = (x_0 \oplus y_0)\,x^* \cdot y^*$，$x_0 \oplus y_0 = 0 \oplus 1 = 1$，下面求 $x^* \cdot y^*$。<br>
+                先判断 $n = 6$，加 6 次，右移 6 次。</p>
+                <div class="table-wrap">
+                  <table class="algo-table">
+                    <thead><tr><th>部分积</th><th>乘数</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="algo-line">0.000000</span><span class="algo-add">+ 0.000000</span></td>
+                        <td>10111<u class="lsb">0</u></td>
+                        <td>部分积初态 $z_0 = 0$<br>$+ 0 \cdot x^*$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">0.000000</span><span class="algo-line algo-shift">0.000000</span><span class="algo-add">+ 0.110111</span></td>
+                        <td><br>01011<u class="lsb">1</u></td>
+                        <td><span class="algo-shift">→1，得 $z_1$</span>（逻辑右移）<br>$+ 1 \cdot x^*$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">0.110111</span><span class="algo-line algo-shift">0.011011</span><span class="algo-add">+ 0.110111</span></td>
+                        <td><br>10101<u class="lsb">1</u></td>
+                        <td><span class="algo-shift">→1，得 $z_2$</span><br>$+ 1 \cdot x^*$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">1.010010</span><span class="algo-line algo-shift">0.101001</span><span class="algo-add">+ 0.110111</span></td>
+                        <td><br>01010<u class="lsb">1</u></td>
+                        <td><span class="algo-shift">→1，得 $z_3$</span><br>$+ 1 \cdot x^*$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">1.100000</span><span class="algo-line algo-shift">0.110000</span><span class="algo-add">+ 0.000000</span></td>
+                        <td><br>00101<u class="lsb">0</u></td>
+                        <td><span class="algo-shift">→1，得 $z_4$</span><br>$+ 0 \cdot x^*$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">0.110000</span><span class="algo-line algo-shift">0.011000</span><span class="algo-add">+ 0.110111</span></td>
+                        <td><br>00010<u class="lsb">1</u></td>
+                        <td><span class="algo-shift">→1，得 $z_5$</span><br>$+ 1 \cdot x^*$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">1.001111</span><span class="algo-line algo-shift">0.100111</span></td>
+                        <td><br>100010</td>
+                        <td><span class="algo-shift">→1，得 $z_6$</span>（结束）</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>$x^* \cdot y^* = 0.100111100010$，故 <strong>$[x \cdot y]_\text{原} = 1.100111100010$</strong>。</p>
+                <p><em>（验算：$55 \times 46 = 2530 = (100111100010)_2$，100% 准确！）</em></p>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型题</span> 例 6.21（$n=4$）&amp; <span class="tag tag-var">2 道同源变式</span></div>
+            <p><strong>① PPT 例 6.21</strong>：已知 $x = -0.1110$，$y = 0.1101$，求 $[x \cdot y]_\text{原}$。<br>
+               <strong>② 变式 1（$n=5$ 双负含多次进位）</strong>：已知 $x = -0.11011$，$y = -0.10111$，求 $[x \cdot y]_\text{原}$。<br>
+               <strong>③ 变式 2（$n=4$ 连续零）</strong>：已知 $x = 0.1011$，$y = -0.1001$，求 $[x \cdot y]_\text{原}$。</p>
+            <details class="solution">
+              <summary>展开全部 3 题 Python 逐拍验算标准表</summary>
+              <div class="solution-body">
+                <h4>① PPT 例 6.21：$x_0 \oplus y_0 = 1 \oplus 0 = 1$，$n=4$（加 4 次，右移 4 次）</h4>
+                <div class="table-wrap">
+                  <table class="algo-table">
+                    <thead><tr><th>部分积</th><th>乘数</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="algo-line">0.0000</span><span class="algo-add">+ 0.1110</span></td><td>110<u class="lsb">1</u></td><td>初态 $z_0=0$，$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.1110</span><span class="algo-line algo-shift">0.0111</span><span class="algo-add">+ 0.0000</span></td><td><br>011<u class="lsb">0</u></td><td><span class="algo-shift">→1，得 $z_1$</span>；$+0\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.0111</span><span class="algo-line algo-shift">0.0011</span><span class="algo-add">+ 0.1110</span></td><td><br>101<u class="lsb">1</u></td><td><span class="algo-shift">→1，得 $z_2$</span>；$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">1.0001</span><span class="algo-line algo-shift">0.1000</span><span class="algo-add">+ 0.1110</span></td><td><br>110<u class="lsb">1</u></td><td><span class="algo-shift">→1，得 $z_3$</span>；$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">1.0110</span><span class="algo-line algo-shift">0.1011</span></td><td><br>0110</td><td><span class="algo-shift">→1，得 $z_4$</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>结果：$x^* \cdot y^* = 0.10110110$，<strong>$[x \cdot y]_\text{原} = 1.10110110$</strong>（验算 $14 \times 13 = 182 = 10110110_2$）。</p>
+
+                <h4>② 变式 1：$x = -0.11011, y = -0.10111$（$x_0 \oplus y_0 = 1 \oplus 1 = 0$，$n=5$）</h4>
+                <div class="table-wrap">
+                  <table class="algo-table">
+                    <thead><tr><th>部分积</th><th>乘数</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="algo-line">0.00000</span><span class="algo-add">+ 0.11011</span></td><td>1011<u class="lsb">1</u></td><td>初态 $z_0=0$，$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.11011</span><span class="algo-line algo-shift">0.01101</span><span class="algo-add">+ 0.11011</span></td><td><br>1101<u class="lsb">1</u></td><td><span class="algo-shift">→1，得 $z_1$</span>；$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">1.01000</span><span class="algo-line algo-shift">0.10100</span><span class="algo-add">+ 0.11011</span></td><td><br>0110<u class="lsb">1</u></td><td><span class="algo-shift">→1，得 $z_2$</span>；$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">1.01111</span><span class="algo-line algo-shift">0.10111</span><span class="algo-add">+ 0.00000</span></td><td><br>1011<u class="lsb">0</u></td><td><span class="algo-shift">→1，得 $z_3$</span>；$+0\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.10111</span><span class="algo-line algo-shift">0.01011</span><span class="algo-add">+ 0.11011</span></td><td><br>1101<u class="lsb">1</u></td><td><span class="algo-shift">→1，得 $z_4$</span>；$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">1.00110</span><span class="algo-line algo-shift">0.10011</span></td><td><br>01101</td><td><span class="algo-shift">→1，得 $z_5$</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>结果：<strong>$[x \cdot y]_\text{原} = 0.1001101101$</strong>（验算 $27 \times 23 = 621 = 1001101101_2$）。</p>
+
+                <h4>③ 变式 2：$x = 0.1011, y = -0.1001$（$x_0 \oplus y_0 = 1$，$n=4$）</h4>
+                <div class="table-wrap">
+                  <table class="algo-table">
+                    <thead><tr><th>部分积</th><th>乘数</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="algo-line">0.0000</span><span class="algo-add">+ 0.1011</span></td><td>100<u class="lsb">1</u></td><td>初态 $z_0=0$，$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.1011</span><span class="algo-line algo-shift">0.0101</span><span class="algo-add">+ 0.0000</span></td><td><br>110<u class="lsb">0</u></td><td><span class="algo-shift">→1，得 $z_1$</span>；$+0\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.0101</span><span class="algo-line algo-shift">0.0010</span><span class="algo-add">+ 0.0000</span></td><td><br>111<u class="lsb">0</u></td><td><span class="algo-shift">→1，得 $z_2$</span>；$+0\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.0010</span><span class="algo-line algo-shift">0.0001</span><span class="algo-add">+ 0.1011</span></td><td><br>011<u class="lsb">1</u></td><td><span class="algo-shift">→1，得 $z_3$</span>；$+1\cdot x^*$</td></tr>
+                      <tr><td><span class="algo-line">0.1100</span><span class="algo-line algo-shift">0.0110</span></td><td><br>0011</td><td><span class="algo-shift">→1，得 $z_4$</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>结果：<strong>$[x \cdot y]_\text{原} = 1.01100011$</strong>（验算 $11 \times 9 = 99 = 01100011_2$）。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2.2 原码加减交替法（不恢复余数法）除法：1 行推导 + 老师严格式</h3>
+          <div class="box box-blue">
+            <div class="box-title">🔵 为什么能“加减交替”？1 行代数彻底懂（覆盖简答 Q14/Q15）</div>
+            <p class="bg-detail">在恢复余数法中，如果试减后余数 $R_i < 0$，必须先加回 $y^*$ 恢复成 $(R_i + y^*)$，再左移一位乘 2，再减 $y^*$。把这三步合并成一条代数式：</p>
+            <div class="math-scroll">$$2(R_i + y^*) - y^* = 2R_i + y^*$$</div>
+            <p>太妙了！所以根本不需要当场恢复余数，只需<strong>直接左移一位再加上 $y^*$</strong>！于是规则精简为两句铁律：</p>
+            <ul>
+              <li><mark class="kw">余数为正（符号位 0）→ 上商 1 → 左移 1 位 → 加 $[-y^*]_\text{补}$</mark>（即 $2R_i - y^*$）；</li>
+              <li><mark class="kw">余数为负（符号位 1）→ 上商 0 → 左移 1 位 → 加 $[y^*]_\text{补}$</mark>（即 $2R_i + y^*$）；</li>
+              <li><strong>前置必写</strong>：$[y^*]_\text{补}$、$[-y^*]_\text{补}$、以及 <mark class="kw">$n$ 位小数共上商 $n+1$ 次、逻辑左移 $n$ 次</mark>；</li>
+              <li><strong>第一次上商判溢出</strong>：初步用 $x^* + [-y^*]_\text{补}$。若余数 $\ge 0$，则<mark class="kw">首位商为 1，发生溢出</mark>（定点小数要求 $|x| < |y|$，若 $|x| \ge |y|$ 商就会 $\ge 1$ 装不下）；若余数 $< 0$，首位商为 0，无溢出，继续算！</li>
+              <li><strong>末步恢复余数红线</strong>：完成第 $n+1$ 次上商后<strong>不再左移</strong>；若此时余数为负（即末位商是 0），<mark class="kw">必须再加一次 $[y^*]_\text{补}$ 恢复为正余数</mark>！</li>
+            </ul>
+          </div>
+
+          <div class="box box-purple">
+            <div class="box-title">🟣 除法 10 秒验算公式（必用！）</div>
+            <p>把二进制转成整数 $X, Y, Q, R$（把小数点直接忽略，当 $n$ 位整数看）：必须严格满足 <strong>$X \times 2^n = Q \times Y + R$</strong>！<br>
+            例如习题 2：$X = 39, Y = 43, n = 6 \implies 39 \times 64 = 2496$；我们算出商 $Q = (111010)_2 = 58$，余数 $R = (000010)_2 = 2$，计算器按 <code>58 × 43 + 2 = 2496</code> —— <strong>严丝合缝，绝对满分！</strong></p>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">答题格式 PDF 习题 2</span> 原码加减交替除完整示范（$n=6$，含末步恢复余数）</div>
+            <p>已知 $x = 0.100111$，$y = 0.101011$，用原码加减交替法求 $x \div y$。</p>
+            <details class="solution" open>
+              <summary>查看 100% 对齐老师手写 PDF 的标准格式表（Python 逐拍验算）</summary>
+              <div class="solution-body">
+                <p><strong>解：</strong>$x_0 \oplus y_0 = 0 \oplus 0 = 0$，$[y^*]_\text{补} = 0.101011$，$[-y^*]_\text{补} = 1.010101$。<br>
+                $n = 6$，上商 7 次，左移 6 次。</p>
+                <div class="table-wrap">
+                  <table class="algo-table">
+                    <thead><tr><th>被除数（余数）</th><th>商</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="algo-line">0.100111</span><span class="algo-add">+ 1.010101</span></td>
+                        <td>0.000000</td>
+                        <td>初减：$+[-y^*]_\text{补}$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">1.111100</span><span class="algo-line algo-shift">1.111000</span><span class="algo-add">+ 0.101011</span></td>
+                        <td>0<br>0</td>
+                        <td>余数为负，上商 0（无溢出）<br><span class="algo-shift">←1</span>；$+[y^*]_\text{补}$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">10.100011</span><span class="algo-line algo-shift">1.000110</span><span class="algo-add">+ 1.010101</span></td>
+                        <td>01<br>01</td>
+                        <td>余数为正（丢进位1），上商 1<br><span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">10.011011</span><span class="algo-line algo-shift">0.110110</span><span class="algo-add">+ 1.010101</span></td>
+                        <td>011<br>011</td>
+                        <td>余数为正，上商 1<br><span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">10.001011</span><span class="algo-line algo-shift">0.010110</span><span class="algo-add">+ 1.010101</span></td>
+                        <td>0111<br>0111</td>
+                        <td>余数为正，上商 1<br><span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">1.101011</span><span class="algo-line algo-shift">1.010110</span><span class="algo-add">+ 0.101011</span></td>
+                        <td>01110<br>01110</td>
+                        <td>余数为负，上商 0<br><span class="algo-shift">←1</span>；$+[y^*]_\text{补}$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">10.000001</span><span class="algo-line algo-shift">0.000010</span><span class="algo-add">+ 1.010101</span></td>
+                        <td>011101<br>011101</td>
+                        <td>余数为正，上商 1<br><span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td>
+                      </tr>
+                      <tr>
+                        <td><span class="algo-line">1.010111</span><span class="algo-add">+ 0.101011</span><span class="algo-line"><strong>10.000010</strong></span></td>
+                        <td>0111010</td>
+                        <td>第 7 次上商：余数为负，上商 0<br><strong>末步恢复余数 $+[y^*]_\text{补}$</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><strong>结果</strong>：商 <strong>$0.111010$</strong>（即 $[x/y]_\text{原} = 0.111010$），余数 <strong>$0.000010$</strong>（真值意义为 $0.000010 \times 2^{-6}$；答题按老师手写写明 <code>商 0.111010，余数 0.000010</code>，括号可补充 $\times 2^{-6}$ 更严谨）。</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型题</span> 例 6.25（无需恢复）&amp; <span class="tag tag-var">2 道同源变式</span></div>
+            <p><strong>① PPT 例 6.25</strong>：已知 $x = -0.1011$，$y = -0.1101$，用原码加减交替法求 $[x/y]_\text{原}$。<br>
+               <strong>② 变式 1（异号 + 末步恢复余数）</strong>：已知 $x = -0.1010$，$y = 0.1101$，求 $[x/y]_\text{原}$ 及余数。<br>
+               <strong>③ 变式 2（首位商 1 溢出陷阱）</strong>：已知 $x = 0.1101$，$y = 0.1011$，用原码加减交替法试算并说明结果。</p>
+            <details class="solution">
+              <summary>展开全部 3 题 Python 逐拍验算标准表</summary>
+              <div class="solution-body">
+                <h4>① PPT 例 6.25：$x_0 \oplus y_0 = 1 \oplus 1 = 0$，$[y^*]_\text{补} = 0.1101$，$[-y^*]_\text{补} = 1.0011$（$n=4$，上商 5 次，左移 4 次）</h4>
+                <div class="table-wrap">
+                  <table class="algo-table">
+                    <thead><tr><th>被除数（余数）</th><th>商</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="algo-line">0.1011</span><span class="algo-add">+ 1.0011</span></td><td>0.0000</td><td>$+[-y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">1.1110</span><span class="algo-line algo-shift">1.1100</span><span class="algo-add">+ 0.1101</span></td><td>0<br>0</td><td>余负上商 0；<span class="algo-shift">←1</span>；$+[y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">10.1001</span><span class="algo-line algo-shift">1.0010</span><span class="algo-add">+ 1.0011</span></td><td>01<br>01</td><td>余正上商 1；<span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">10.0101</span><span class="algo-line algo-shift">0.1010</span><span class="algo-add">+ 1.0011</span></td><td>011<br>011</td><td>余正上商 1；<span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">1.1101</span><span class="algo-line algo-shift">1.1010</span><span class="algo-add">+ 0.1101</span></td><td>0110<br>0110</td><td>余负上商 0；<span class="algo-shift">←1</span>；$+[y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line"><strong>10.0111</strong></span></td><td>01101</td><td>余正上商 1（末余为正，<strong>无需恢复</strong>）</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>结果：<strong>$[x/y]_\text{原} = 0.1101$</strong>，余数 $0.0111$（$\times 2^{-4}$）。验算：$11 \times 16 = 176 = 13 \times 13 + 7$，完美！</p>
+
+                <h4>② 变式 1：$x = -0.1010, y = 0.1101$（$x_0 \oplus y_0 = 1$，$n=4$，上商 5 次，左移 4 次）</h4>
+                <div class="table-wrap">
+                  <table class="algo-table">
+                    <thead><tr><th>被除数（余数）</th><th>商</th><th>说明</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="algo-line">0.1010</span><span class="algo-add">+ 1.0011</span></td><td>0.0000</td><td>$+[-y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">1.1101</span><span class="algo-line algo-shift">1.1010</span><span class="algo-add">+ 0.1101</span></td><td>0<br>0</td><td>余负上商 0；<span class="algo-shift">←1</span>；$+[y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">10.0111</span><span class="algo-line algo-shift">0.1110</span><span class="algo-add">+ 1.0011</span></td><td>01<br>01</td><td>余正上商 1；<span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">10.0001</span><span class="algo-line algo-shift">0.0010</span><span class="algo-add">+ 1.0011</span></td><td>011<br>011</td><td>余正上商 1；<span class="algo-shift">←1</span>；$+[-y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">1.0101</span><span class="algo-line algo-shift">0.1010</span><span class="algo-add">+ 0.1101</span></td><td>0110<br>0110</td><td>余负上商 0；<span class="algo-shift">←1</span>；$+[y^*]_\text{补}$</td></tr>
+                      <tr><td><span class="algo-line">1.0111</span><span class="algo-add">+ 0.1101</span><span class="algo-line"><strong>10.0100</strong></span></td><td>01100</td><td>余负上商 0；<strong>末步恢复余数 $+[y^*]_\text{补}$</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>结果：商 $0.1100$，<strong>$[x/y]_\text{原} = 1.1100$</strong>（异号商负），最终余数 $0.0100$（$\times 2^{-4}$）。验算：$10\times 16 = 160 = 12\times 13 + 4$，精确无误！</p>
+
+                <h4>③ 变式 2：$x = 0.1101, y = 0.1011$（溢出判别）</h4>
+                <p>初减：$x^* + [-y^*]_\text{补} = 0.1101 + 1.0101 = 10.0010$。余数为正（符号位 <code>0</code>），<strong>第一次上商即为 1</strong>！说明 $|x| \ge |y|$，定点小数除法商 $\ge 1$，<strong>发生溢出，立即停止运算并报警</strong>！（选择/填空必考结论：<mark class="kw">定点小数除法中，第一次上商为 1 即表示溢出</mark>！）</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===================== 模块 3 ===================== -->
+      <section class="module-section" id="mod3">
+        <div class="module-header">
+          <div class="module-kicker">DAY 2 · 模块 3（预计 95 分钟）</div>
+          <h2>第 4 章核心计算：汉明码配偶纠错 &amp; Cache 命中率与映射</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：第4章两大计算大题母本 + 简答 Q5/Q6/Q7/Q8</span>
+            <span>📍 母本：PPT 例 4.4/4.5/练习1/2、例 4.7、例 4.8 + 5 道变式</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3.1 汉明码配偶编码与单错纠错（零死背“二进制归组法”）</h3>
+          <div class="box box-blue">
+            <div class="box-title">🔵 三要素原理：为什么永远不用背小组表？</div>
+            <ol>
+              <li><strong>检测位数 $k$ 公式</strong>：<span class="cloze">$2^k \ge n + k + 1$</span>（$n$ 为信息位数）。<br>
+                <span class="bg-detail">为什么 $+1$？$k$ 位指错字共能表示 $2^k$ 种状态：其中 <code>00...0</code> 用来表示“无错”，其余 $2^k - 1$ 种用来精确指明 $n+k$ 位中到底是哪 1 位出错！常用记牢：$n=4 \implies k=3$（7位）；$n=8 \implies k=4$（12位）。</span>
+              </li>
+              <li><strong>检测位位置（自左向右编号 $1,2,\dots,n+k$）</strong>：检测位 $C_1, C_2, C_4, C_8, \dots$ 固定插在 <mark class="kw">第 $1, 2, 4, 8, \dots, 2^{i-1}$ 位</mark>，其余位置按顺序填入信息位 $b_n \dots b_1$。</li>
+              <li><strong>秒杀归组秘诀（闭卷绝不背错！）</strong>：把每个位号写成二进制（如 $1=001, 2=010, 3=011, 4=100, 5=101, 6=110, 7=111$）：
+                <ul>
+                  <li>$C_1$ 管<strong>最低位为 1</strong> 的所有位：<code>1, 3, 5, 7, 9, 11...</code>（每隔 1 位取 1 位）；</li>
+                  <li>$C_2$ 管<strong>倒数第 2 位为 1</strong> 的所有位：<code>2, 3, 6, 7, 10, 11...</code>（取 2 跳 2）；</li>
+                  <li>$C_4$ 管<strong>倒数第 3 位为 1</strong> 的所有位：<code>4, 5, 6, 7, 12, 13...</code>（取 4 跳 4）；</li>
+                  <li>$C_8$ 管<strong>倒数第 4 位为 1</strong> 的所有位：<code>8, 9, 10, 11, 12, 13, 14, 15...</code>。</li>
+                </ul>
+              </li>
+              <li><strong>配偶原则（偶校验）计算</strong>：每组中「1 的总个数为偶数」$\iff$ 所有位异或 $= 0$。
+                <ul>
+                  <li><strong>编码时</strong>：$C_i$ 等于该组内<strong>其余信息位异或</strong>（奇数个 1 就配 1，偶数个 1 就配 0）；</li>
+                  <li><strong>纠错时</strong>：计算 $P_1, P_2, P_4(, P_8)$ = 该组<strong>含 $C_i$ 在内全部位异或</strong>。按高位到低位拼成二进制 <span class="cloze">$P_4 P_2 P_1$（或 $P_8 P_4 P_2 P_1$）</span>：全 0 无错；非 0 则该二进制数直接等于<strong>出错的位号</strong>，把该位取反即纠错！</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型 4 连题</span> 练习 1、例 4.4、例 4.5、练习 2</div>
+            <p><strong>① 练习 1</strong>：按配偶原则配置信息 <code>0011</code> 的汉明码。<br>
+               <strong>② 例 4.4</strong>：按配偶原则配置信息 <code>0101</code> 的汉明码。<br>
+               <strong>③ 例 4.5</strong>：已知接收到的配偶汉明码为 <code>0100111</code>，试纠错并写出原始信息。<br>
+               <strong>④ 练习 2</strong>：写出接收配偶汉明码 <code>0101101</code> 的纠错过程。</p>
+            <details class="solution">
+              <summary>查看 4 题完整 Python 验算过程</summary>
+              <div class="solution-body">
+                <p><strong>① 练习 1（<code>0011</code>）</strong>：$n=4 \implies k=3$，7 位排布为 $C_1, C_2, 0, C_4, 0, 1, 1$（位号 3,5,6,7 为 <code>0,0,1,1</code>）：</p>
+                <ul>
+                  <li>$C_1 = \text{位}3 \oplus 5 \oplus 7 = 0 \oplus 0 \oplus 1 = 1$</li>
+                  <li>$C_2 = \text{位}3 \oplus 6 \oplus 7 = 0 \oplus 1 \oplus 1 = 0$</li>
+                  <li>$C_4 = \text{位}5 \oplus 6 \oplus 7 = 0 \oplus 1 \oplus 1 = 0$</li>
+                  <li>故汉明码为 <strong><code>1000011</code></strong>。</li>
+                </ul>
+                <p><strong>② 例 4.4（<code>0101</code>）</strong>：位 3,5,6,7 为 <code>0,1,0,1</code>：$C_1 = 0\oplus 1\oplus 1 = 0$，$C_2 = 0\oplus 0\oplus 1 = 1$，$C_4 = 1\oplus 0\oplus 1 = 0 \implies$ 汉明码为 <strong><code>0100101</code></strong>。</p>
+                <p><strong>③ 例 4.5（接收 <code>0100111</code>）</strong>：</p>
+                <ul>
+                  <li>$P_1 = 1 \oplus 3 \oplus 5 \oplus 7 = 0 \oplus 0 \oplus 1 \oplus 1 = 0$</li>
+                  <li>$P_2 = 2 \oplus 3 \oplus 6 \oplus 7 = 1 \oplus 0 \oplus 1 \oplus 1 = 1$</li>
+                  <li>$P_4 = 4 \oplus 5 \oplus 6 \oplus 7 = 0 \oplus 1 \oplus 1 \oplus 1 = 1$</li>
+                  <li>$P_4 P_2 P_1 = 110_2 = 6 \implies$ <strong>第 6 位出错</strong>，取反纠错为 <code>0100101</code>，抽取第 3,5,6,7 位得原始信息 <strong><code>0101</code></strong>。</li>
+                </ul>
+                <p><strong>④ 练习 2（接收 <code>0101101</code>）</strong>：$P_4 = 1\oplus 1\oplus 0\oplus 1 = 1$，$P_2 = 1\oplus 0\oplus 0\oplus 1 = 0$，$P_1 = 0\oplus 0\oplus 1\oplus 1 = 0 \implies P_4 P_2 P_1 = 100_2 = 4$，<strong>第 4 位（检测位 $C_4$）出错</strong>，信息位未受损（可不纠或纠为 <code>0100101</code>，原始信息仍为 <code>0101</code>）。</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-boss">90+ 压轴变式</span> 8 位信息 $\to$ 12 位汉明码编码 + 第 10 位出错纠错</div>
+            <p>(1) 按配偶原则为 8 位信息 <code>10110101</code> 配置汉明码；<br>
+               (2) 若传输过程中收到 <code>001101100001</code>，请写出纠错过程并还原 8 位原始信息。</p>
+            <details class="solution">
+              <summary>查看 12 位汉明码完整验算解答</summary>
+              <div class="solution-body">
+                <p><strong>(1) 编码</strong>：$n = 8$，由 $2^k \ge 8 + k + 1$，试 $k=3$ 得 $8 < 12$ 不够，取 <strong>$k = 4$</strong>（总长 12 位）。检测位放在第 <code>1, 2, 4, 8</code> 位，信息位 <code>10110101</code> 依次填入第 <code>3, 5, 6, 7, 9, 10, 11, 12</code> 位：</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>位号</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr></thead>
+                    <tbody>
+                      <tr><td>名称</td><td>$C_1$</td><td>$C_2$</td><td>$b_8$</td><td>$C_4$</td><td>$b_7$</td><td>$b_6$</td><td>$b_5$</td><td>$C_8$</td><td>$b_4$</td><td>$b_3$</td><td>$b_2$</td><td>$b_1$</td></tr>
+                      <tr><td>取值</td><td><strong>0</strong></td><td><strong>0</strong></td><td>1</td><td><strong>1</strong></td><td>0</td><td>1</td><td>1</td><td><strong>0</strong></td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul>
+                  <li>$C_1 = 3\oplus 5\oplus 7\oplus 9\oplus 11 = 1\oplus 0\oplus 1\oplus 0\oplus 0 = 0$</li>
+                  <li>$C_2 = 3\oplus 6\oplus 7\oplus 10\oplus 11 = 1\oplus 1\oplus 1\oplus 1\oplus 0 = 0$</li>
+                  <li>$C_4 = 5\oplus 6\oplus 7\oplus 12 = 0\oplus 1\oplus 1\oplus 1 = 1$</li>
+                  <li>$C_8 = 9\oplus 10\oplus 11\oplus 12 = 0\oplus 1\oplus 0\oplus 1 = 0$</li>
+                  <li>故 12 位汉明码为 <strong><code>001101100101</code></strong>。</li>
+                </ul>
+                <p><strong>(2) 纠错（接收 <code>001101100001</code>）</strong>：</p>
+                <ul>
+                  <li>$P_1 = 1\oplus 3\oplus 5\oplus 7\oplus 9\oplus 11 = 0\oplus 1\oplus 0\oplus 1\oplus 0\oplus 0 = 0$</li>
+                  <li>$P_2 = 2\oplus 3\oplus 6\oplus 7\oplus 10\oplus 11 = 0\oplus 1\oplus 1\oplus 1\oplus 0\oplus 0 = 1$</li>
+                  <li>$P_4 = 4\oplus 5\oplus 6\oplus 7\oplus 12 = 1\oplus 0\oplus 1\oplus 1\oplus 1 = 0$</li>
+                  <li>$P_8 = 8\oplus 9\oplus 10\oplus 11\oplus 12 = 0\oplus 0\oplus 0\oplus 0\oplus 1 = 1$</li>
+                  <li>$P_8 P_4 P_2 P_1 = 1010_2 = \mathbf{10} \implies$ <strong>第 10 位出错</strong>！将第 10 位 <code>0</code> 改为 <code>1</code> 得 <code>001101100101</code>，抽取信息位还原为 <strong><code>10110101</code></strong>！</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3.2 Cache 命中率/效率 &amp; 三种地址映射（含位图与容量计算）</h3>
+          <div class="box box-blue">
+            <div class="box-title">🔵 Cache 性能三大公式（郝老师 PPT 同时访问口径）</div>
+            <div class="math-scroll">
+              $$h = \frac{N_c}{N_c + N_m}, \qquad t_a = h \cdot t_c + (1 - h) \cdot t_m, \qquad e = \frac{t_c}{t_a} \times 100\%$$
+            </div>
+            <ul>
+              <li>$N_c$ 为访问 Cache 命中次数，$N_m$ 为未命中访问主存次数；$t_c$ 为 Cache 存取周期，$t_m$ 为主存存取周期。</li>
+              <li><strong>基本工作原理（填空高频）</strong>：CPU 与 Cache 之间一次传送 <mark class="kw">一个字</mark>；Cache 与主存之间一次传送 <mark class="kw">整个字块</mark>。</li>
+            </ul>
+          </div>
+
+          <div class="box box-blue">
+            <div class="box-title">🔵 Cache 三种映射方式与主存地址划分铁律（3 步零错法）</div>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 740 215" width="740" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cache三种映射方式主存地址划分位图">
+                <defs>
+                  <style>
+                    .s-lbl { font: 700 13px "Microsoft YaHei", sans-serif; fill: #1e293b; }
+                    .s-box { font: 700 13px "Microsoft YaHei", sans-serif; fill: #ffffff; }
+                    .s-sub { font: 11.5px "Microsoft YaHei", sans-serif; fill: #475569; }
+                  </style>
+                </defs>
+                <text x="12" y="24" class="s-lbl">① 直接映射（例4.8：主存512KB=19位，Cache 4KB=64块，块长64B）</text>
+                <rect x="12" y="34" width="230" height="34" rx="5" fill="#2563eb"/>
+                <text x="127" y="56" text-anchor="middle" class="s-box">主存字块标记 Tag (7位)</text>
+                <rect x="246" y="34" width="230" height="34" rx="5" fill="#0d9488"/>
+                <text x="361" y="56" text-anchor="middle" class="s-box">Cache字块地址 行号 (6位)</text>
+                <rect x="480" y="34" width="246" height="34" rx="5" fill="#d97706"/>
+                <text x="603" y="56" text-anchor="middle" class="s-box">字块内地址 Offset (6位=4字+2字节)</text>
+
+                <text x="12" y="96" class="s-lbl">② 4路组相联（同上参数：64块 ÷ 4路 = 16组 → 组号4位）</text>
+                <rect x="12" y="106" width="295" height="34" rx="5" fill="#2563eb"/>
+                <text x="159" y="128" text-anchor="middle" class="s-box">主存字块标记 Tag (9位)</text>
+                <rect x="311" y="106" width="165" height="34" rx="5" fill="#7c3aed"/>
+                <text x="393" y="128" text-anchor="middle" class="s-box">组地址 Set (4位)</text>
+                <rect x="480" y="106" width="246" height="34" rx="5" fill="#d97706"/>
+                <text x="603" y="128" text-anchor="middle" class="s-box">字块内地址 Offset (6位)</text>
+
+                <text x="12" y="168" class="s-lbl">③ 全相联映射（无行号/组号，整个块号都作为 Tag）</text>
+                <rect x="12" y="178" width="464" height="34" rx="5" fill="#2563eb"/>
+                <text x="244" y="200" text-anchor="middle" class="s-box">主存字块标记 Tag (13位 = 19 - 6)</text>
+                <rect x="480" y="178" width="246" height="34" rx="5" fill="#d97706"/>
+                <text x="603" y="200" text-anchor="middle" class="s-box">字块内地址 Offset (6位)</text>
+              </svg>
+              <div class="svg-caption">图 3-1：直接映射、组相联映射与全相联映射主存地址字段对比（总位数始终等于主存地址长度！）</div>
+            </div>
+            <p><strong>三步划分铁律（闭卷永不出错）</strong>：</p>
+            <ol>
+              <li>先看<strong>按字节编址还是按字编址</strong>（单位写 <code>KB/MB</code> 默认按<strong>字节</strong>编址！如 512KB = $2^{19}$ B $\implies$ 主存地址 19 位）；</li>
+              <li>算<strong>块内地址位数 $b$</strong>：每块大小换算成对应编址单位（如 16 字 × 32 位 = 16 字 × 4 B = 64 B = $2^6$ B $\implies b = 6$ 位，其中 4 位选字、2 位选字内字节）；</li>
+              <li>切分高位：
+                <ul>
+                  <li>直接映射：Cache 块数 $C = 2^c \implies$ 缓存字块地址 $c$ 位，Tag = 主存地址位 $-$ Cache 地址位；</li>
+                  <li>$k$ 路组相联：组数 $Q = C / k = 2^q \implies$ 组号 $q$ 位，Tag = 主存地址位 $- q - b$；</li>
+                  <li>全相联：无中间字段，Tag = 主存地址位 $- b$。</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="box box-red">
+            <div class="box-title">🔴 例 4.7 教材截断陷阱预警！</div>
+            <p>在 PPT 例 4.7 中，$h = \frac{2000}{2000+50} = \frac{2000}{2050} = 0.9756\dots$，但唐朔飞原教材与 PPT 原图将其<strong>截断写成 <code>0.97</code></strong>，算出 $t_a = 54.5\text{ ns}, e = 91.7\%$。考试若出同类题，<strong>优先用计算器保留 4 位小数（如 0.9756）算精确值</strong>，切记不要四舍五入太粗糙！</p>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型题</span> 例 4.7 &amp; 例 4.8（第 4 章最核心两道计算原型）</div>
+            <p><strong>① 例 4.7</strong>：CPU 访问 Cache 命中 2000 次，访问主存 50 次；Cache 存取周期 50 ns，主存存取周期 200 ns。求命中率、效率与平均访问时间。<br>
+               <strong>② 例 4.8</strong>：主存容量 512 KB，Cache 容量 4 KB，每个字块 16 个字，每个字 32 位。求：(1) Cache 地址位数与块数；(2) 主存地址位数与块数；(3) 直接映射下主存第几块映射到 Cache 第 5 块（起始块为第 1 块）；(4) 画出直接映射主存地址各字段位数。</p>
+            <details class="solution">
+              <summary>查看两题完整标准解答（含精确/教材双口径）</summary>
+              <div class="solution-body">
+                <p><strong>【例 4.7 解】</strong></p>
+                <ul>
+                  <li><strong>精确计算器口径</strong>：$h = \frac{2000}{2000+50} = \frac{40}{41} \approx \mathbf{0.9756}$ ($97.56\%$)；$t_a = 0.9756\times 50 + 0.0244\times 200 \approx \mathbf{53.66\text{ ns}}$；$e = \frac{50}{53.66}\times 100\% \approx \mathbf{93.18\%}$。</li>
+                  <li><strong>教材/PPT 截断口径</strong>：$h \approx 0.97$；$t_a = 0.97\times 50 + 0.03\times 200 = \mathbf{54.5\text{ ns}}$；$e = \frac{50}{54.5}\times 100\% \approx \mathbf{91.7\%}$。</li>
+                </ul>
+                <hr>
+                <p><strong>【例 4.8 解】</strong>（每字 32 位 = 4 B，每块 16 字 = 64 B）</p>
+                <ol>
+                  <li>Cache 容量 $4\text{ KB} = 2^{12}\text{ B} \implies$ <strong>Cache 地址 12 位</strong>；块数 $= 4\text{ KB} / 64\text{ B} = \mathbf{64\text{ 块}}$（$2^6$ 块）。</li>
+                  <li>主存容量 $512\text{ KB} = 2^{19}\text{ B} \implies$ <strong>主存地址 19 位</strong>；块数 $= 512\text{ KB} / 64\text{ B} = \mathbf{8192\text{ 块}}$（$2^{13}$ 块）。</li>
+                  <li>直接映射（取模 64，从第 1 块开始编号）：主存的第 <strong>$5,\ 64+5,\ 2\times 64+5,\ \dots,\ 2^{13}-64+5$</strong>（即 $64k+5, k=0,1,\dots,127$，共 128 块）映射到 Cache 第 5 块。</li>
+                  <li>主存地址 19 位分配：<strong>主存字块标记 7 位</strong>（$19-12$）｜<strong>缓存字块地址 6 位</strong>（$2^6=64$ 块）｜<strong>字块内地址 6 位</strong>（4 位表 16 字 + 2 位表每字 4 B）。验算：$7+6+6=19$ 位！</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-boss">90+ 压轴变式 × 3</span> 组相联地址切分 + Cache 总位容量 + 反求最低命中率</div>
+            <p><strong>变式 1</strong>：承接例 4.8（512KB 主存、4KB Cache、每块 64B），若改为 <strong>4 路组相联</strong>，写出主存地址三字段位数；若每行设 1 位有效位（Valid），分别计算直接映射与 4 路组相联的 Cache 总存储容量（单位：bit）。<br>
+               <strong>变式 2</strong>：主存 16 MB（按字节编址），Cache 64 KB，块长 64 B，采用 8 路组相联映射。画出地址结构，并求主存地址 <code>0x123456</code> 对应的标记 Tag、组号 Set 与块内偏移 Offset。<br>
+               <strong>变式 3</strong>：已知 $t_c = 10\text{ ns}$，$t_m = 100\text{ ns}$，要求系统访问效率 $e \ge 80\%$，求 Cache 的最低命中率 $h$。</p>
+            <details class="solution">
+              <summary>展开 3 道压轴变式 Python 验算详解</summary>
+              <div class="solution-body">
+                <p><strong>【变式 1 解】</strong></p>
+                <ul>
+                  <li>4 路组相联：Cache 共 64 块，组数 $Q = 64 / 4 = 16 = 2^4 \implies$ 组号 <strong>4 位</strong>；块内 <strong>6 位</strong>；标记 Tag $= 19 - 4 - 6 = \mathbf{9\text{ 位}}$。</li>
+                  <li><strong>Cache 总容量 = 数据区 + 标记阵列（每块包含 Tag + 有效位等控制位）</strong>：
+                    <ul>
+                      <li>数据区 $= 4\text{ KB} = 4 \times 1024 \times 8 = 32768\text{ bit}$；</li>
+                      <li>直接映射总容量 $= 32768 + 64 \times (7 + 1) = 32768 + 512 = \mathbf{33280\text{ bit}}$；</li>
+                      <li>4 路组相联总容量 $= 32768 + 64 \times (9 + 1) = 32768 + 640 = \mathbf{33408\text{ bit}}$。</li>
+                    </ul>
+                  </li>
+                </ul>
+                <p><strong>【变式 2 解】</strong></p>
+                <ul>
+                  <li>主存 $16\text{ MB} = 2^{24}\text{ B} \implies 24$ 位；块长 $64\text{ B} = 2^6\text{ B} \implies$ 块内 <strong>6 位</strong>；Cache 块数 $= 64\text{ KB}/64\text{ B} = 1024$ 块；8 路组相联组数 $= 1024/8 = 128 = 2^7 \implies$ 组号 <strong>7 位</strong>；Tag $= 24 - 7 - 6 = \mathbf{11\text{ 位}}$。</li>
+                  <li>将 <code>0x123456</code> 按 4 位一组展开为 24 位二进制：<code>0001 0010 0011 0100 0101 0110</code>，按 <code>11 | 7 | 6</code> 切开：
+                    <ul>
+                      <li>Tag（高 11 位）= <code>00010010001</code>（即 <code>0x091</code>）；</li>
+                      <li>Set（中 7 位）= <code>1010001</code>（即第 <strong>81 组</strong>）；</li>
+                      <li>Offset（低 6 位）= <code>010110</code>（即 <code>0x16</code> = 22）。</li>
+                    </ul>
+                  </li>
+                </ul>
+                <p><strong>【变式 3 解】</strong></p>
+                <div class="math-scroll">$$e = \frac{10}{10h + 100(1-h)} \ge 0.8 \implies 100 - 90h \le 12.5 \implies 90h \ge 87.5 \implies h \ge \frac{35}{36} \approx \mathbf{97.22\%}$$</div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 模块 4 ===================== -->
+      <section class="module-section" id="mod4">
+        <div class="module-header">
+          <div class="module-kicker">DAY 2 · 模块 4（预计 80 分钟）</div>
+          <h2>第 7 章核心计算与必考简答：指令格式 &amp; 8 大寻址方式 EA</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：必考简答 Q17（已完整还原原表）+ 计算大题例 7.1/7.16</span>
+            <span>📍 母本：Q16/Q17 原表 + PPT 例 7.1 + 课后 7.16 + 2 道实战变式</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4.1 必考简答核心：8 种数据寻址方式与有效地址 EA（官方还原原表）</h3>
+          <div class="box box-amber">
+            <div class="box-title">🟡 简答 Q17 完整还原表（开「闭卷遮罩」反复默写 EA 列！）</div>
+            <p>设指令中形式地址为 $A$，有效地址为 $EA$，单元/寄存器 $X$ 中的内容记为 $(X)$；$R$ 为通用寄存器，$BR$ 为基址寄存器，$IX$ 为变址寄存器，$PC$ 为程序计数器。</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>寻址方式</th><th>基本含义（官方采分表述）</th><th>有效地址 EA / 操作数</th><th>执行阶段访存</th><th>核心特点/用途</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>立即寻址</strong></td>
+                    <td>形式地址 $A$ 本身就是操作数，无需访问主存</td>
+                    <td><span class="cloze">无需计算（操作数为 $A$）</span></td>
+                    <td><strong>0 次</strong>（最快！）</td>
+                    <td>赋初值、常数运算</td>
+                  </tr>
+                  <tr>
+                    <td><strong>直接寻址</strong></td>
+                    <td>形式地址 $A$ 直接给出操作数在主存中的真实地址</td>
+                    <td><span class="cloze">$EA = A$</span></td>
+                    <td>1 次</td>
+                    <td>简单但寻址范围受 $A$ 位数限制</td>
+                  </tr>
+                  <tr>
+                    <td><strong>间接寻址</strong></td>
+                    <td>$A$ 指向的主存单元中存放的是操作数的有效地址（一次间址）</td>
+                    <td><span class="cloze">$EA = (A)$</span></td>
+                    <td><strong>$\ge 2$ 次</strong>（最慢！）</td>
+                    <td>扩大寻址范围，便于编制子程序</td>
+                  </tr>
+                  <tr>
+                    <td><strong>寄存器寻址</strong></td>
+                    <td>操作数直接存放在指令指定的寄存器 $R$ 中，无需访问主存</td>
+                    <td><span class="cloze">无需计算（操作数为 $(R)$）</span></td>
+                    <td>0 次</td>
+                    <td>指令字短、执行快</td>
+                  </tr>
+                  <tr>
+                    <td><strong>寄存器间接寻址</strong></td>
+                    <td>指令指定的寄存器 $R$ 中存放的是操作数在主存中的有效地址</td>
+                    <td><span class="cloze">$EA = (R)$</span></td>
+                    <td>1 次</td>
+                    <td>比主存间址少访存 1 次</td>
+                  </tr>
+                  <tr>
+                    <td><strong>基址寻址</strong></td>
+                    <td>将基址寄存器 $BR$ 的内容与形式地址 $A$ 相加，得到有效地址</td>
+                    <td><span class="cloze">$EA = (BR) + A$</span></td>
+                    <td>1 次</td>
+                    <td><strong>OS 设置 $BR$（用户不可改）</strong>，扩大寻址、多道程序重定位</td>
+                  </tr>
+                  <tr>
+                    <td><strong>变址寻址</strong></td>
+                    <td>将变址寄存器 $IX$ 的内容与形式地址 $A$ 相加，得到有效地址</td>
+                    <td><span class="cloze">$EA = (IX) + A$</span></td>
+                    <td>1 次</td>
+                    <td><strong>用户修改 $IX$、$A$ 不变</strong>，<mark class="kw">最适合处理数组/循环</mark></td>
+                  </tr>
+                  <tr>
+                    <td><strong>相对寻址</strong></td>
+                    <td>将程序计数器 $PC$ 的当前值与形式地址 $A$（偏移量）相加</td>
+                    <td><span class="cloze">$EA = (PC) + A$</span></td>
+                    <td>1 次</td>
+                    <td>转移指令、<mark class="kw">最便于程序浮动</mark>（位置无关代码）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="box box-red">
+            <div class="box-title">🔴 高频辨析红线：基址 vs 变址 vs 相对（选填/简答必杀！）</div>
+            <ul>
+              <li><strong>谁最便于处理数组问题？</strong> $\implies$ <mark class="kw">变址寻址</mark>（$A$ 放数组首地址固定不变，用户通过修改 $IX$ 依次遍历元素）。</li>
+              <li><strong>谁最便于程序浮动？</strong> $\implies$ <mark class="kw">相对寻址</mark>（$EA = (PC)+A$ 只与当前指令相差固定位移量，整段程序搬到内存任意位置都能正常运行；基址寻址也可支持程序重定位，但 PPT 例 7.1 第 6 问标准答案给的是<strong>相对寻址</strong>！）。</li>
+              <li><strong>谁执行最快 / 最慢？</strong> $\implies$ <mark class="kw">立即寻址最短（不访存）</mark>，<mark class="kw">间接寻址最长（执行阶段需多次访存）</mark>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4.2 指令格式计算大题：例 7.1 &amp; 课后 7.16 与实战变式</h3>
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT 原型 + 课后 7.16</span> 一地址指令格式与寻址全 8 问（重点 1–6 问，7–8 问拔高）</div>
+            <p>某机主存容量为 $4\text{M}\times 16$ 位，且存储字长等于指令字长。若该机指令系统能完成 <strong>97 种操作</strong>（课后 7.16 为 <strong>108 种操作</strong>），操作码位数固定，且具有直接、间接、变址、基址、相对、立即 <strong>6 种寻址方式</strong>。回答以下问题：</p>
+            <p>(1) 画出一地址指令格式并指出各字段的作用；(2) 直接寻址最大范围；(3) 一次间址与多次间址寻址范围；(4) 立即数范围（十进制）；(5) 相对寻址位移量（十进制）；(6) 执行时间最短/最长、数组处理、程序浮动各是哪种？为什么？<br><em>（选读拔高：(7) 如何改格式使直接寻址扩到 4M？(8) 如何使转移指令转到主存任一位置？）</em></p>
+            <details class="solution">
+              <summary>查看完整满分规范解答（例 7.1 与 7.16 数值完全相同！）</summary>
+              <div class="solution-body">
+                <ol>
+                  <li><strong>一地址指令格式（总长 16 位）</strong>：<code>[ OP (7位) | M (3位) | A (6位) ]</code>
+                    <ul>
+                      <li><strong>OP（操作码字段）</strong>：因 $2^6 = 64 < 97 \text{（或 }108\text{）} \le 128 = 2^7$，故取 <strong>7 位</strong>，指明操作类型；</li>
+                      <li><strong>M（寻址方式特征字段）</strong>：因 $2^2 = 4 < 6 \le 8 = 2^3$，故取 <strong>3 位</strong>，指明 6 种寻址方式；</li>
+                      <li><strong>A（形式地址字段）</strong>：$16 - 7 - 3 = \mathbf{6\text{ 位}}$，提供形式地址/立即数/偏移量。</li>
+                    </ul>
+                  </li>
+                  <li><strong>直接寻址最大范围</strong>：$A$ 为 6 位无符号地址 $\implies$ <mark class="kw">$2^6 = 64$</mark>（地址 $0 \sim 63$）。</li>
+                  <li><strong>一次间址与多次间址范围</strong>：
+                    <ul>
+                      <li>存储字长为 16 位，一次间址时整个存储字均作有效地址 $\implies$ <mark class="kw">$2^{16} = 65536\ (64\text{K})$</mark>；</li>
+                      <li>多次间址时需用存储字最高 1 位作间址标志位（1 继续间址，0 停止），剩余 15 位作地址 $\implies$ <mark class="kw">$2^{15} = 32768\ (32\text{K})$</mark>。</li>
+                    </ul>
+                  </li>
+                  <li><strong>立即数范围（6 位）</strong>：有符号补码为 <mark class="kw">$-32 \sim +31$</mark>（或无符号数为 <mark class="kw">$0 \sim 63$</mark>，两个都写最保险！）。</li>
+                  <li><strong>相对寻址位移量（6 位补码）</strong>：因可向前或向后跳转，必为有符号补码 $\implies$ <mark class="kw">$-32 \sim +31$</mark>。</li>
+                  <li><strong>六种寻址对比原因</strong>：
+                    <ul>
+                      <li><strong>最短</strong>：<strong>立即寻址</strong>（操作数就在指令中，无需访存）；</li>
+                      <li><strong>最长</strong>：<strong>间接寻址</strong>（执行阶段需多次访问主存）；</li>
+                      <li><strong>数组处理</strong>：<strong>变址寻址</strong>（$IX$ 由用户给定且可在程序中修改，形式地址 $A$ 固定不变，适合循环遍历数组）；</li>
+                      <li><strong>程序浮动</strong>：<strong>相对寻址</strong>（有效地址只与当前 $PC$ 相差一定位移量，与绝对位置无关，最便于程序浮动）。</li>
+                    </ul>
+                  </li>
+                  <li><em>[90+ 拔高]</em> 扩大直接寻址到 $4\text{M} = 2^{22}$：改为<strong>双字指令</strong>（32 位），OP 7 位、M 3 位、$A_1$ 6 位 + $A_2$ 16 位，地址字段共 22 位，可直接寻址 4M。</li>
+                  <li><em>[90+ 拔高]</em> 转移到主存任一位置：除双字直接寻址外，仍可用单字格式，但配置 <strong>22 位基址寄存器 $BR$ 或 22 位变址寄存器 $IX$</strong>，通过 $EA=(BR)+A$ 或 $(IX)+A$ 访问全部 4M 空间。</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-var">同源变式 1</span> 32 位机一地址格式改造 + <span class="tag tag-boss">变式 2</span> 实战查表算 EA 与操作数</div>
+            <p><strong>变式 1</strong>：某机主存 $16\text{M}\times 32$ 位，字长等于指令字长，支持 150 种操作（定长 OP）和 8 种寻址方式。写出指令各字段位数、直接寻址范围、一次/多次间址范围、有符号立即数范围。<br>
+               <strong>变式 2（高危变式！）</strong>：设取指后 $(PC) = \text{0x2000}$，$(BR) = \text{0x1000}$，$(IX) = \text{0x0020}$，$(R_1) = \text{0x3000}$，指令形式地址 $A = \text{0x0050}$（正数）。主存部分内容为：$M[\text{0x0050}]=\text{0x3000}$，$M[\text{0x3000}]=\text{0x00AA}$，$M[\text{0x1050}]=\text{0x00BB}$，$M[\text{0x0070}]=\text{0x00CC}$，$M[\text{0x2050}]=\text{0x00DD}$。分别写出立即、直接、一次间接、寄存器($R_1$)、寄存器间接($R_1$)、基址、变址、相对 8 种寻址方式的 <strong>EA 和最终取出的操作数</strong>！</p>
+            <details class="solution">
+              <summary>展开 2 道变式题完整验算解答</summary>
+              <div class="solution-body">
+                <p><strong>【变式 1 解】</strong></p>
+                <ul>
+                  <li>150 种操作：$2^7=128 < 150 \le 256=2^8 \implies \mathbf{OP = 8\text{ 位}}$；8 种寻址：$2^3 = 8 \implies \mathbf{M = 3\text{ 位}}$；形式地址 $A = 32 - 8 - 3 = \mathbf{21\text{ 位}}$。</li>
+                  <li>直接寻址范围：$2^{21} = 2\text{M}$；一次间址：$2^{32}$；多次间址：$2^{31}$；有符号立即数与相对位移：$-2^{20} \sim +(2^{20}-1)$（即 $-1048576 \sim +1048575$）。</li>
+                </ul>
+                <p><strong>【变式 2 解（8 种寻址实战查表）】</strong></p>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>寻址方式</th><th>EA 计算过程</th><th>最终操作数</th></tr></thead>
+                    <tbody>
+                      <tr><td>立即寻址</td><td>无需 EA</td><td><code>0x0050</code></td></tr>
+                      <tr><td>直接寻址</td><td>$EA = A = \text{0x0050}$</td><td>$M[\text{0x0050}] = \mathbf{\text{0x3000}}$</td></tr>
+                      <tr><td>一次间接寻址</td><td>$EA = (A) = M[\text{0x0050}] = \text{0x3000}$</td><td>$M[\text{0x3000}] = \mathbf{\text{0x00AA}}$</td></tr>
+                      <tr><td>寄存器寻址 ($R_1$)</td><td>无需主存 EA</td><td>$(R_1) = \mathbf{\text{0x3000}}$</td></tr>
+                      <tr><td>寄存器间接寻址 ($R_1$)</td><td>$EA = (R_1) = \text{0x3000}$</td><td>$M[\text{0x3000}] = \mathbf{\text{0x00AA}}$</td></tr>
+                      <tr><td>基址寻址</td><td>$EA = (BR)+A = \text{0x1000}+\text{0x0050} = \text{0x1050}$</td><td>$M[\text{0x1050}] = \mathbf{\text{0x00BB}}$</td></tr>
+                      <tr><td>变址寻址</td><td>$EA = (IX)+A = \text{0x0020}+\text{0x0050} = \text{0x0070}$</td><td>$M[\text{0x0070}] = \mathbf{\text{0x00CC}}$</td></tr>
+                      <tr><td>相对寻址</td><td>$EA = (PC)+A = \text{0x2000}+\text{0x0050} = \text{0x2050}$</td><td>$M[\text{0x2050}] = \mathbf{\text{0x00DD}}$</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 模块 5 ===================== -->
+      <section class="module-section" id="mod5">
+        <div class="module-header">
+          <div class="module-kicker">DAY 2 · 模块 5（预计 65 分钟）</div>
+          <h2>第 8 章核心计算：指令流水线 4 问 &amp; 中断屏蔽字防漏专题</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：流水线送分 10 分计算大题 + 例 8.2 防漏加餐</span>
+            <span>📍 母本：PPT 4段流水线 + 上课题图第八章 例 8.2 + 3 道变式</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5.1 指令流水线四大指标：看懂 1 张时空图，闭卷永不背错公式！</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 700 185" width="700" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4段指令流水线时空图">
+              <defs>
+                <style>
+                  .p-lbl { font: 700 12.5px "Microsoft YaHei", sans-serif; fill: #1e293b; }
+                  .p-cell { font: 700 12px "Microsoft YaHei", sans-serif; fill: #ffffff; }
+                  .p-axis { font: 11.5px "Microsoft YaHei", sans-serif; fill: #475569; }
+                </style>
+              </defs>
+              <!-- Grid background -->
+              <rect x="75" y="16" width="560" height="120" fill="#e2e8f0" rx="4"/>
+              <!-- Stage labels -->
+              <text x="14" y="40" class="p-lbl">段4 WB</text>
+              <text x="14" y="70" class="p-lbl">段3 EX</text>
+              <text x="14" y="100" class="p-lbl">段2 ID</text>
+              <text x="14" y="130" class="p-lbl">段1 IF</text>
+              <!-- Instruction 1 -->
+              <rect x="77" y="108" width="66" height="26" rx="3" fill="#2563eb"/><text x="110" y="125" text-anchor="middle" class="p-cell">I1</text>
+              <rect x="147" y="78" width="66" height="26" rx="3" fill="#2563eb"/><text x="180" y="95" text-anchor="middle" class="p-cell">I1</text>
+              <rect x="217" y="48" width="66" height="26" rx="3" fill="#2563eb"/><text x="250" y="65" text-anchor="middle" class="p-cell">I1</text>
+              <rect x="287" y="18" width="66" height="26" rx="3" fill="#2563eb"/><text x="320" y="35" text-anchor="middle" class="p-cell">I1</text>
+              <!-- Instruction 2 -->
+              <rect x="147" y="108" width="66" height="26" rx="3" fill="#0d9488"/><text x="180" y="125" text-anchor="middle" class="p-cell">I2</text>
+              <rect x="217" y="78" width="66" height="26" rx="3" fill="#0d9488"/><text x="250" y="95" text-anchor="middle" class="p-cell">I2</text>
+              <rect x="287" y="48" width="66" height="26" rx="3" fill="#0d9488"/><text x="320" y="65" text-anchor="middle" class="p-cell">I2</text>
+              <rect x="357" y="18" width="66" height="26" rx="3" fill="#0d9488"/><text x="390" y="35" text-anchor="middle" class="p-cell">I2</text>
+              <!-- Instruction 3 -->
+              <rect x="217" y="108" width="66" height="26" rx="3" fill="#d97706"/><text x="250" y="125" text-anchor="middle" class="p-cell">I3</text>
+              <rect x="287" y="78" width="66" height="26" rx="3" fill="#d97706"/><text x="320" y="95" text-anchor="middle" class="p-cell">I3</text>
+              <rect x="357" y="48" width="66" height="26" rx="3" fill="#d97706"/><text x="390" y="65" text-anchor="middle" class="p-cell">I3</text>
+              <rect x="427" y="18" width="66" height="26" rx="3" fill="#d97706"/><text x="460" y="35" text-anchor="middle" class="p-cell">I3</text>
+              <!-- Instruction 4 -->
+              <rect x="287" y="108" width="66" height="26" rx="3" fill="#7c3aed"/><text x="320" y="125" text-anchor="middle" class="p-cell">I4</text>
+              <rect x="357" y="78" width="66" height="26" rx="3" fill="#7c3aed"/><text x="390" y="95" text-anchor="middle" class="p-cell">I4</text>
+              <rect x="427" y="48" width="66" height="26" rx="3" fill="#7c3aed"/><text x="460" y="65" text-anchor="middle" class="p-cell">I4</text>
+              <rect x="497" y="18" width="66" height="26" rx="3" fill="#7c3aed"/><text x="530" y="35" text-anchor="middle" class="p-cell">I4</text>
+              <!-- Instruction 5 -->
+              <rect x="357" y="108" width="66" height="26" rx="3" fill="#e11d48"/><text x="390" y="125" text-anchor="middle" class="p-cell">I5</text>
+              <rect x="427" y="78" width="66" height="26" rx="3" fill="#e11d48"/><text x="460" y="95" text-anchor="middle" class="p-cell">I5</text>
+              <rect x="497" y="48" width="66" height="26" rx="3" fill="#e11d48"/><text x="530" y="65" text-anchor="middle" class="p-cell">I5</text>
+              <rect x="567" y="18" width="66" height="26" rx="3" fill="#e11d48"/><text x="600" y="35" text-anchor="middle" class="p-cell">I5</text>
+              <!-- Time Axis -->
+              <text x="110" y="154" text-anchor="middle" class="p-axis">1Δt</text>
+              <text x="180" y="154" text-anchor="middle" class="p-axis">2Δt</text>
+              <text x="250" y="154" text-anchor="middle" class="p-axis">3Δt</text>
+              <text x="320" y="154" text-anchor="middle" class="p-axis">4Δt(I1完)</text>
+              <text x="390" y="154" text-anchor="middle" class="p-axis">5Δt</text>
+              <text x="460" y="154" text-anchor="middle" class="p-axis">6Δt</text>
+              <text x="530" y="154" text-anchor="middle" class="p-axis">7Δt</text>
+              <text x="600" y="154" text-anchor="middle" class="p-axis">8Δt=(m+n-1)Δt</text>
+              <text x="355" y="176" text-anchor="middle" class="p-lbl">彩色面积(工作时空区)=m·n·Δt ｜ 整个灰色矩形面积(总时空区)=m·(m+n-1)·Δt</text>
+            </svg>
+            <div class="svg-caption">图 5-1：4 段流水线连续执行 5 条指令时空图（第 1 条走完需 $m\Delta t$，此后每 $1\Delta t$ 出 1 条！）</div>
+          </div>
+
+          <div class="box box-blue">
+            <div class="box-title">🔵 4 条黄金公式（等长 $m$ 段，每段 $\Delta t$，执行 $n$ 条指令）</div>
+            <div class="math-scroll">
+              $$T_\text{流水} = (m + n - 1)\Delta t, \qquad T_{p\max} = \frac{1}{\Delta t}, \qquad T_p = \frac{n}{(m + n - 1)\Delta t}$$
+              $$S_p = \frac{T_\text{非流水}}{T_\text{流水}} = \frac{mn\Delta t}{(m+n-1)\Delta t} = \frac{mn}{m+n-1}, \qquad E = \frac{mn\Delta t}{m(m+n-1)\Delta t} = \frac{n}{m+n-1} = \frac{S_p}{m}$$
+            </div>
+            <p class="bg-detail">记住最后这个神奇关系：<mark class="kw">$E = S_p / m$</mark>！考场算完加速比 $S_p$ 后除以段数 $m$，正好用来一秒验算效率 $E$！</p>
+          </div>
+
+          <div class="box box-red">
+            <div class="box-title">🔴 流水线唯一高频丢分点：单位换算！</div>
+            <p>题干时间通常给 <strong>$\text{ns}$</strong>，而吞吐率 $T_p$ 和 $T_{p\max}$ 的标准单位是 <strong>条/s</strong>！千万别忘了 <mark class="kw">$1\text{ s} = 10^9\text{ ns}$</mark>（即分母要乘 $10^{-9}$）！</p>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">PPT &amp; 上课题图原型</span> 4 段 10 ns 流水线执行 100 条指令（完整 4 问）</div>
+            <p>某计算机采用 4 段指令流水线，各功能段执行时间均为 $10\text{ ns}$。现有 100 条指令连续进入流水线，无相关与停顿，不计锁存器开销。（$1\text{ s} = 10^9\text{ ns}$）求：(1) 总时间；(2) 实际吞吐率与最大吞吐率；(3) 加速比；(4) 效率。</p>
+            <details class="solution">
+              <summary>查看标准满分答题步骤</summary>
+              <div class="solution-body">
+                <p>已知：$m = 4$，$\Delta t = 10\text{ ns}$，$n = 100$。</p>
+                <ol>
+                  <li><strong>总时间</strong>：$T_\text{流水} = (m + n - 1)\Delta t = (4 + 100 - 1)\times 10 = \mathbf{1030\text{ ns}}$。</li>
+                  <li><strong>吞吐率</strong>：
+                    <ul>
+                      <li>实际吞吐率：$T_p = \frac{n}{(m+n-1)\Delta t} = \frac{100}{1030 \times 10^{-9}} \approx \mathbf{9.7087 \times 10^7\text{ 条/s}}$；</li>
+                      <li>最大吞吐率：$T_{p\max} = \frac{1}{\Delta t} = \frac{1}{10 \times 10^{-9}} = \mathbf{10^8\text{ 条/s}}$。</li>
+                    </ul>
+                  </li>
+                  <li><strong>加速比</strong>：$T_\text{非流水} = nm\Delta t = 100\times 4\times 10 = 4000\text{ ns}$，故 $S_p = \frac{4000}{1030} \approx \mathbf{3.8835}$。</li>
+                  <li><strong>效率</strong>：$E = \frac{mn\Delta t}{m(m+n-1)\Delta t} = \frac{100}{103} \approx 0.9709 = \mathbf{97.09\%}$。（验算：$3.8835 / 4 = 0.9709$，完美！）</li>
+                </ol>
+              </div>
+            </details>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-boss">90+ 压轴变式 1</span> 各段不等长（瓶颈段决定周期）+ <span class="tag tag-var">变式 2</span> 5 段 8ns 流水线</div>
+            <p><strong>变式 1（各段不等长！）</strong>：4 段流水线各段耗时分别为 $20\text{ ns}, 30\text{ ns}, 50\text{ ns}, 20\text{ ns}$，连续执行 $n = 50$ 条指令。求总时间、最大与实际吞吐率、加速比和效率。<br>
+               <strong>变式 2</strong>：5 段等长流水线，每段 $\Delta t = 8\text{ ns}$，连续执行 200 条指令，求上述 4 项指标。</p>
+            <details class="solution">
+              <summary>展开 2 道变式 Python 精确验算</summary>
+              <div class="solution-body">
+                <p><strong>【变式 1 解】</strong>：瓶颈段耗时 $\Delta t_{\max} = 50\text{ ns}$，非流水单条指令耗时 $\sum t_i = 20+30+50+20 = 120\text{ ns}$，$T_\text{非流水} = 50 \times 120 = 6000\text{ ns}$。最大吞吐率 $T_{p\max} = \frac{1}{50\times 10^{-9}} = \mathbf{2 \times 10^7\text{ 条/s}}$。</p>
+                <ul>
+                  <li><strong>口径 A（唐朔飞教材非等拍时空图标准式，首选！）</strong>：第 1 条耗时 $\sum t_i = 120\text{ ns}$，之后每 $\Delta t_{\max} = 50\text{ ns}$ 流出 1 条：
+                    <ul>
+                      <li>$T_\text{流水} = 120 + (50-1)\times 50 = \mathbf{2570\text{ ns}}$；</li>
+                      <li>$T_p = \frac{50}{2570\times 10^{-9}} \approx \mathbf{1.9455 \times 10^7\text{ 条/s}}$；</li>
+                      <li>$S_p = \frac{6000}{2570} \approx \mathbf{2.3346}$；</li>
+                      <li>$E = \frac{T_\text{非流水}}{m \cdot T_\text{流水}} = \frac{6000}{4\times 2570} \approx \mathbf{58.37\%}$。</li>
+                    </ul>
+                  </li>
+                  <li><em>（口径 B：若题目明说“按同步统一时钟周期 $\Delta t = 50\text{ ns}$ 设计”，则 $T_\text{流水} = (4+50-1)\times 50 = 2650\text{ ns}$，$T_p \approx 1.8868\times 10^7\text{ 条/s}$，$S_p \approx 2.2642$，$E \approx 56.60\%$。）</em></li>
+                </ul>
+                <hr>
+                <p><strong>【变式 2 解（$m=5, \Delta t=8\text{ ns}, n=200$）】</strong></p>
+                <ul>
+                  <li>$T_\text{流水} = (5+200-1)\times 8 = \mathbf{1632\text{ ns}}$；$T_\text{非流水} = 5\times 200\times 8 = 8000\text{ ns}$；</li>
+                  <li>$T_p = \frac{200}{1632\times 10^{-9}} \approx \mathbf{1.2255\times 10^8\text{ 条/s}}$；$T_{p\max} = \frac{1}{8\times 10^{-9}} = \mathbf{1.25\times 10^8\text{ 条/s}}$；</li>
+                  <li>$S_p = \frac{8000}{1632} \approx \mathbf{4.9020}$；$E = \frac{200}{204} \approx \mathbf{98.04\%}$。</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5.2 90+ 防漏专题：例 8.2 中断屏蔽字与 CPU 执行轨迹</h3>
+          <div class="box box-blue">
+            <div class="box-title">🔵 3 步秒杀法（零基础看一遍就会画轨迹！）</div>
+            <ol>
+              <li><strong>规则含义</strong>：屏蔽字中某位为 <code>1</code> 表示<strong>屏蔽（不许打断我）</strong>，为 <code>0</code> 表示<strong>不屏蔽（允许你打断我）</strong>。每个中断源对<strong>自己</strong>那一位永远是 <code>1</code>。</li>
+              <li><strong>秒求“中断处理优先级”</strong>：<mark class="kw">数每一行中 <code>1</code> 的个数，<code>1</code> 越多，处理优先级越高！</mark>（全 1 的谁都打不断它，优先级最高！）</li>
+              <li><strong>画 CPU 执行轨迹（区分“响应优先级” vs “处理优先级”）</strong>：
+                <ul>
+                  <li>同时到来时，先按<strong>硬件排队次序（响应优先级）</strong>进入第一名；</li>
+                  <li>进入服务程序后立刻设置该中断源的屏蔽字并“开中断”：只要有<strong>屏蔽位为 <code>0</code> 且正在等待</strong>的请求，CPU 就立刻挂起当前服务程序，转向更高处理优先级者（嵌套）；</li>
+                  <li>谁先做完就沿原路返回上一层断点；全部嵌套退回主程序后再按硬件排队响应尚未处理的请求！</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title"><span class="tag tag-proto">上课图《第八章.jpg》原型</span> 例 8.2 · 4 中断源屏蔽字与轨迹（含 SVG 轨迹图）</div>
+            <p>4 个中断源 1、2、3、4，硬件排队优先次序为 $1 \to 2 \to 3 \to 4$（降序），屏蔽字：1 为 <code>1101</code>、2 为 <code>0100</code>、3 为 <code>1111</code>、4 为 <code>0101</code>。(1) 给出中断处理次序；(2) 若 4 个同时请求，画出 CPU 执行轨迹。</p>
+            <details class="solution">
+              <summary>展开解答与可视化 SVG 执行轨迹图</summary>
+              <div class="solution-body">
+                <p><strong>(1) 中断处理次序</strong>：数各行 <code>1</code> 的个数 —— 源 3 有 4 个 1、源 1 有 3 个 1、源 4 有 2 个 1、源 2 有 1 个 1 $\implies$ <strong>处理次序为 $3 \to 1 \to 4 \to 2$</strong>。</p>
+                <p><strong>(2) 同时请求时的 CPU 执行轨迹</strong>：</p>
+                <ol>
+                  <li>4 个同时请求，按硬件排队 $1\to 2\to 3\to 4$ 先响应 <strong>源 1</strong>；</li>
+                  <li>源 1 设屏蔽字 <code>1101</code>（仅第 3 位为 0），开中断后被等待中的 <strong>源 3</strong> 打断；</li>
+                  <li>源 3 屏蔽字 <code>1111</code> 无人能打断，完整执行完 <strong>源 3</strong> 后返回 <strong>源 1</strong> 继续做完；</li>
+                  <li>此时只剩 2、4 在等待，硬件排队 2 高于 4，故先进入 <strong>源 2</strong>；</li>
+                  <li>源 2 屏蔽字 <code>0100</code>（第 4 位为 0），开中断后被 <strong>源 4</strong> 打断；</li>
+                  <li>源 4 屏蔽字 <code>0101</code>（1、3 已完成），做完 <strong>源 4</strong> 后返回 <strong>源 2</strong> 做完，最后回主程序！</li>
+                </ol>
+                <div class="svg-wrap">
+                  <svg viewBox="0 0 700 185" width="700" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例8.2中断嵌套CPU执行轨迹图">
+                    <defs>
+                      <style>
+                        .t-lbl { font: 700 12.5px "Microsoft YaHei", sans-serif; fill: #1e293b; }
+                        .t-note { font: 11px "Microsoft YaHei", sans-serif; fill: #475569; }
+                      </style>
+                    </defs>
+                    <text x="12" y="34" class="t-lbl">主程序</text>
+                    <text x="12" y="68" class="t-lbl">源 1 (1101)</text>
+                    <text x="12" y="102" class="t-lbl">源 3 (1111)</text>
+                    <text x="12" y="136" class="t-lbl">源 2 (0100)</text>
+                    <text x="12" y="170" class="t-lbl">源 4 (0101)</text>
+                    <!-- Lines -->
+                    <line x1="95" y1="30" x2="150" y2="30" stroke="#334155" stroke-width="3.5"/>
+                    <line x1="150" y1="30" x2="150" y2="64" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2"/>
+                    <line x1="150" y1="64" x2="210" y2="64" stroke="#2563eb" stroke-width="4"/>
+                    <line x1="210" y1="64" x2="210" y2="98" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>
+                    <line x1="210" y1="98" x2="310" y2="98" stroke="#dc2626" stroke-width="4"/>
+                    <line x1="310" y1="98" x2="310" y2="64" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,2"/>
+                    <line x1="310" y1="64" x2="395" y2="64" stroke="#2563eb" stroke-width="4"/>
+                    <line x1="395" y1="64" x2="395" y2="132" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,2"/>
+                    <line x1="395" y1="132" x2="455" y2="132" stroke="#0d9488" stroke-width="4"/>
+                    <line x1="455" y1="132" x2="455" y2="166" stroke="#d97706" stroke-width="2" stroke-dasharray="4,2"/>
+                    <line x1="455" y1="166" x2="555" y2="166" stroke="#d97706" stroke-width="4"/>
+                    <line x1="555" y1="166" x2="555" y2="132" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,2"/>
+                    <line x1="555" y1="132" x2="625" y2="132" stroke="#0d9488" stroke-width="4"/>
+                    <line x1="625" y1="132" x2="625" y2="30" stroke="#334155" stroke-width="2" stroke-dasharray="4,2"/>
+                    <line x1="625" y1="30" x2="685" y2="30" stroke="#334155" stroke-width="3.5"/>
+                    <!-- Annotations -->
+                    <text x="150" y="20" text-anchor="middle" class="t-note">同时请求</text>
+                    <text x="260" y="90" text-anchor="middle" class="t-note">3先做完</text>
+                    <text x="355" y="56" text-anchor="middle" class="t-note">1做完</text>
+                    <text x="505" y="158" text-anchor="middle" class="t-note">4先做完</text>
+                    <text x="590" y="124" text-anchor="middle" class="t-note">2做完</text>
+                  </svg>
+                  <div class="svg-caption">图 5-2：例 8.2 同时请求时 CPU 嵌套执行轨迹（完成顺序正好就是 $3 \to 1 \to 4 \to 2$！）</div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===================== 模块 6 ===================== -->
+      <section class="module-section" id="mod6">
+        <div class="module-header">
+          <div class="module-kicker">DAY 3 · 模块 6（预计 150 分钟 · 辐射选填+简答共 60 分核心母本！）</div>
+          <h2>官方 24 道简答题「原理串联 + 遮罩默写」闭卷记忆库</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：官方《简答题及参考答案-2026》全部 24 题，不漏一题</span>
+            <span>💡 建议用法：点下方「全部遮罩开始默写」，逐条点亮核对，背熟后点「标记已背熟」</span>
+          </div>
+        </div>
+
+        <div class="q-filter-bar">
+          <strong id="q24Stat">已背熟 0 / 24 题</strong>
+          <button class="tool-btn" id="btnHideAllQ24">🧠 全部遮罩开始默写</button>
+          <button class="tool-btn" id="btnRevealAllQ24">👁️ 全部亮出核对</button>
+          <button class="tool-btn" id="btnFilterQ24">仅看未背熟题</button>
+        </div>
+
+        <!-- 板块 A -->
+        <div class="card">
+          <h3>板块 A · 计算机系统概论与系统总线（Q1 – Q4）</h3>
+
+          <div class="q24-card" data-card-id="q1">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q1</span> 简述冯·诺依曼计算机的主要特点。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 原理记忆口诀：<strong>「五部件、同存放、二进制、操与址、存程序」</strong></div>
+            <ol>
+              <li>计算机由<mark class="kw">运算器、控制器、存储器、输入设备和输出设备</mark>五大部件组成。</li>
+              <li><mark class="kw">指令和数据以同等地位存放在存储器中</mark>，并可<mark class="kw">按地址访问</mark>。</li>
+              <li>指令和数据均采用<mark class="kw">二进制</mark>表示。</li>
+              <li>指令由<mark class="kw">操作码和地址码</mark>等部分组成。</li>
+              <li>采用<mark class="kw">存储程序和程序控制</mark>的工作方式，通常按顺序执行指令。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q2">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q2</span> 简述计算机五大组成部件及其主要功能。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 底层逻辑：算（运算器）+ 管（控制器）+ 存（存储器）+ 进（输入）+ 出（输出）。</div>
+            <ol>
+              <li><strong>运算器</strong>：完成<mark class="kw">算术运算和逻辑运算</mark>。</li>
+              <li><strong>控制器</strong>：<mark class="kw">分析指令并控制各部件协调工作</mark>。</li>
+              <li><strong>存储器</strong>：存放<mark class="kw">程序、数据及运算结果</mark>。</li>
+              <li><strong>输入设备</strong>：将程序和数据输入计算机。</li>
+              <li><strong>输出设备</strong>：将计算机的处理结果输出。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q3">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q3</span> 按照传送信息的类型，系统总线可分为哪三类？各有什么作用？</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 底层逻辑：传什么（数据双向）、去哪儿（地址单向由主设备发）、干什么（控制按信号定）。</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>总线类型</th><th>主要功能</th><th>传输方向</th></tr></thead>
+                <tbody>
+                  <tr><td><mark class="kw">数据总线</mark></td><td>传输<mark class="kw">指令和数据</mark></td><td>通常为<mark class="kw">双向</mark></td></tr>
+                  <tr><td><mark class="kw">地址总线</mark></td><td>传输<mark class="kw">存储单元或输入输出端口的地址</mark></td><td>通常由<mark class="kw">当前总线主设备发出</mark>（单向）</td></tr>
+                  <tr><td><mark class="kw">控制总线</mark></td><td>传输<mark class="kw">读写命令、请求、应答等控制信号</mark></td><td><mark class="kw">取决于具体控制信号</mark>（总体双向，单根单向）</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q24-card" data-card-id="q4">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q4 · 试卷原题高频</span> 简述集中式总线判优控制的三种方式，并分别说明其基本特点。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 原理对比：链式（线最少但死板怕断链）→ 计数器（可改初值调优先但慢）→ 独立请求（最快最灵活但线最多）。</div>
+            <ol>
+              <li><mark class="kw">链式查询方式</mark>：总线允许信号依次经过各设备，<mark class="kw">距离总线控制器越近的设备优先级越高</mark>。<mark class="kw">控制线路少、结构简单</mark>，但<mark class="kw">优先级灵活性较差，对链路故障敏感</mark>。</li>
+              <li><mark class="kw">计数器定时查询方式</mark>：通过计数器依次查询各设备是否提出总线请求。<mark class="kw">可通过设置计数器初值改变设备优先级</mark>，但<mark class="kw">需要一定的查询时间</mark>。</li>
+              <li><mark class="kw">独立请求方式</mark>：每个设备具有<mark class="kw">独立的总线请求线和总线允许线</mark>，由总线控制器进行优先级判断。<mark class="kw">响应速度快、优先级设置灵活</mark>，但<mark class="kw">控制线路较多、硬件成本较高</mark>。</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 板块 B -->
+        <div class="card">
+          <h3>板块 B · 存储系统与 I/O 方式（Q5 – Q10）</h3>
+
+          <div class="q24-card" data-card-id="q5">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q5</span> 简述计算机存储系统的层次结构及其主要作用。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 底层逻辑：越靠近 CPU 越快越小越贵；三级层次用来解决「速度、容量、成本」三角矛盾。</div>
+            <p>主要由<mark class="kw">高速缓冲存储器（Cache）、主存储器和辅助存储器</mark>组成：</p>
+            <ol>
+              <li><strong>Cache</strong>：<mark class="kw">速度快、容量小、单位容量成本高</mark>。</li>
+              <li><strong>主存储器</strong>：速度、容量和成本介于 Cache 与辅助存储器之间。</li>
+              <li><strong>辅助存储器</strong>：<mark class="kw">容量大、速度相对较慢、单位容量成本低</mark>。</li>
+            </ol>
+            <p><strong>主要作用</strong>：缓解<mark class="kw">存储速度、存储容量和成本之间的矛盾</mark>。</p>
+          </div>
+
+          <div class="q24-card" data-card-id="q6">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q6 · 高频对比</span> 比较 SRAM 和 DRAM 在存储原理、是否需要刷新、存取速度等方面的主要区别。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 底层逻辑：触发器靠通电锁住（不漏电=不刷新、快、占面积=集成度低=贵→做 Cache）；电容靠电荷（会漏电=要刷新、慢、极小=集成度高=便宜→做主存）。</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>比较项目</th><th>SRAM（静态 RAM）</th><th>DRAM（动态 RAM）</th></tr></thead>
+                <tbody>
+                  <tr><td>存储原理</td><td><mark class="kw">双稳态触发器</mark>电路</td><td><mark class="kw">电容上的电荷</mark></td></tr>
+                  <tr><td>是否需要刷新</td><td><mark class="kw">不需要</mark>周期性刷新</td><td><mark class="kw">需要</mark>周期性刷新</td></tr>
+                  <tr><td>存取速度</td><td><mark class="kw">较快</mark></td><td><mark class="kw">相对较慢</mark></td></tr>
+                  <tr><td>集成度</td><td><mark class="kw">较低</mark></td><td><mark class="kw">较高</mark></td></tr>
+                  <tr><td>单位容量成本</td><td><mark class="kw">较高</mark></td><td><mark class="kw">较低</mark></td></tr>
+                  <tr><td>主要用途</td><td><mark class="kw">高速缓冲存储器（Cache）</mark></td><td><mark class="kw">主存储器</mark></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q24-card" data-card-id="q7">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q7</span> 简述存储器地址寄存器（MAR）和存储器数据寄存器（MDR）的功能。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 英文秒记：A = Address（地址），D = Data（数据）。</div>
+            <ul>
+              <li><strong>MAR（存储器地址寄存器）</strong>：存放<mark class="kw">当前需要访问的主存单元地址</mark>。</li>
+              <li><strong>MDR（存储器数据寄存器）</strong>：暂存<mark class="kw">从主存读出的数据或即将写入主存的数据</mark>。</li>
+            </ul>
+          </div>
+
+          <div class="q24-card" data-card-id="q8">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q8</span> 简述 Cache 与主存之间的三种地址映射方式及其特点。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 形象比喻：直接映射=对号入座（快但易抢座冲突）；全相联=随便坐（不冲突但找人难、电路贵）；组相联=按班分排、排内随便坐（折中）。</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>映射方式</th><th>基本原理</th><th>主要特点</th></tr></thead>
+                <tbody>
+                  <tr><td><mark class="kw">直接映射</mark></td><td>每个主存块只能映射到<mark class="kw">一个确定的 Cache 行</mark></td><td><mark class="kw">硬件简单、查找速度快，但容易发生冲突</mark></td></tr>
+                  <tr><td><mark class="kw">全相联映射</mark></td><td>每个主存块可映射到<mark class="kw">任意 Cache 行</mark></td><td><mark class="kw">灵活性高、冲突较少，但硬件复杂</mark></td></tr>
+                  <tr><td><mark class="kw">组相联映射</mark></td><td>每个主存块映射到<mark class="kw">指定组内的任意一行</mark></td><td><mark class="kw">兼顾硬件复杂度和映射灵活性</mark></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q24-card" data-card-id="q9">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q9</span> 简述输入输出端口统一编址和独立编址的区别。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 底层逻辑：统一编址=把外设当成内存房间（省专用指令但占内存地址）；独立编址=单独开外设门牌号（不占内存但要专用 I/O 指令）。</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>比较项目</th><th>统一编址</th><th>独立编址</th></tr></thead>
+                <tbody>
+                  <tr><td>地址空间</td><td><mark class="kw">I/O 端口与主存共用地址空间</mark></td><td><mark class="kw">I/O 端口具有独立地址空间</mark></td></tr>
+                  <tr><td>访问指令</td><td>通常使用<mark class="kw">访存指令</mark></td><td>通常使用<mark class="kw">专用 I/O 指令</mark></td></tr>
+                  <tr><td>主存地址空间</td><td><mark class="kw">占用</mark>部分主存地址空间</td><td><mark class="kw">不占用</mark>主存地址空间</td></tr>
+                  <tr><td>地址区分</td><td>通过<mark class="kw">地址分配</mark>区分</td><td>通过<mark class="kw">指令或控制信号</mark>区分</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q24-card" data-card-id="q10">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q10 · 高频</span> 比较程序查询方式、程序中断方式和 DMA 方式在数据传送过程中 CPU 的参与程度及工作效率。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 演进逻辑：CPU 参与度逐级下降（全程死等 → 叫我再干 → 甩给 DMA 控制器干），效率逐级飙升！</div>
+            <ol>
+              <li><mark class="kw">程序查询方式</mark>：CPU 不断查询外设状态并执行数据传送指令，<mark class="kw">CPU 参与程度高，工作效率较低</mark>。</li>
+              <li><mark class="kw">程序中断方式</mark>：外设准备好后向 CPU 发中断请求，由 CPU 执行中断服务程序完成传送。<mark class="kw">CPU 不必持续等待，工作效率较高</mark>。</li>
+              <li><mark class="kw">DMA（直接存储器访问）方式</mark>：由 <mark class="kw">DMA 控制器</mark>负责外设与主存间的直接传送，CPU 主要参与<mark class="kw">传送前的初始化和传送结束后的处理</mark>，<mark class="kw">参与程度低，适合高速、大批量数据传送</mark>。</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 板块 C -->
+        <div class="card">
+          <h3>板块 C · 运算方法与指令寻址（Q11 – Q17）</h3>
+
+          <div class="q24-card" data-card-id="q11">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q11 · 试卷原题高频</span> 简述机器数的原码、反码和补码的编码规则，并说明正数和负数的三种编码之间的关系。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 联动模块 0：正数三码合一，负数“原 → 符号不变取反得反 → 末位+1得补”。</div>
+            <ol>
+              <li><strong>原码</strong>：最高位表示符号（正数 <code>0</code>，负数 <code>1</code>），其余各位表示<mark class="kw">真值的绝对值</mark>。</li>
+              <li><strong>反码</strong>：正数反码与原码相同；负数反码是<mark class="kw">保持符号位不变，数值位按位取反</mark>。</li>
+              <li><strong>补码</strong>：正数补码与原码相同；负数补码是在<mark class="kw">反码的基础上末位加 1</mark>。</li>
+            </ol>
+            <p><strong>关系</strong>：<mark class="kw">正数的原码、反码和补码完全相同</mark>，负数的三种编码需按上述规则转换。</p>
+          </div>
+
+          <div class="q24-card" data-card-id="q12">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q12</span> 浮点数由哪些部分组成？决定浮点数表示范围和表示精度的主要因素分别是什么？</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 联动模块 1：科学计数法里，指数管大小范围，小数位数管精确度。</div>
+            <p>主要由<mark class="kw">阶码和尾数</mark>组成，表示为 $N = M \times r^E$（$M$ 尾数，$E$ 阶码，$r$ 基数）。<mark class="kw">阶码（位数）主要决定表示范围</mark>，<mark class="kw">尾数的有效位数主要决定表示精度</mark>。</p>
+          </div>
+
+          <div class="q24-card" data-card-id="q13">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q13</span> 简述原码一位乘法的基本运算规则。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 联动模块 2A：写一遍计算表就能 100% 默写出这 5 条！</div>
+            <ol>
+              <li>乘积的符号由<mark class="kw">被乘数和乘数的符号位异或</mark>得到。</li>
+              <li>被乘数和乘数的<mark class="kw">绝对值</mark>参加运算。</li>
+              <li>根据<mark class="kw">乘数当前最低位</mark>确定部分积是否加上被乘数（1 加 $x^*$，0 加 0）。</li>
+              <li>将部分积和乘数<mark class="kw">整体逻辑右移一位</mark>。</li>
+              <li>重复上述操作 $n$ 次，直至乘法完成。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q14">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q14</span> 简述原码恢复余数法和加减交替法的主要区别。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 联动模块 2B：一个“当场恢复”、一个“下轮加除数修正（省一次加法），最后才看要不要恢复”。</div>
+            <ol>
+              <li><strong>恢复余数法</strong>：试减除数后，若余数为负，商上 0 并<mark class="kw">立即加回除数恢复余数</mark>。</li>
+              <li><strong>加减交替法</strong>：试减后若余数为负，<mark class="kw">不立即恢复余数</mark>，而是在<mark class="kw">下一轮移位后通过加除数进行修正</mark>。</li>
+              <li><strong>效率与收尾</strong>：加减交替法<mark class="kw">减少了恢复余数的加法操作，提高了运算效率</mark>，但<mark class="kw">最后需要根据余数符号决定是否恢复</mark>。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q15">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q15</span> 简述原码加减交替法（不恢复余数法）的基本运算规则。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 联动模块 2B：符号异或、绝对值先减；正上 1 左移减、负上 0 左移加；末负加回恢复。</div>
+            <ol>
+              <li>商的符号由<mark class="kw">被除数和除数的符号位异或</mark>得到。</li>
+              <li>绝对值参加运算，初始时先用<mark class="kw">被除数减去除数</mark>得初始余数。</li>
+              <li>若当前<mark class="kw">余数非负，商上 1，下一轮余数逻辑左移一位后减去除数</mark>。</li>
+              <li>若当前<mark class="kw">余数为负，商上 0，下一轮余数逻辑左移一位后加上除数</mark>。</li>
+              <li>完成规定次数运算后，若<mark class="kw">最终余数为负，则加回除数进行恢复</mark>。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q16">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q16</span> 简述机器指令的基本组成及各部分的作用。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 底层逻辑：干什么（操作码 OP）+ 对谁干（地址码 A）。</div>
+            <p>机器指令通常由<mark class="kw">操作码和地址码</mark>组成（部分指令还含寻址方式字段、寄存器编号）：</p>
+            <ol>
+              <li><strong>操作码</strong>：指明指令所要执行的<mark class="kw">操作类型</mark>（如加、减、数据传送等）。</li>
+              <li><strong>地址码</strong>：指明<mark class="kw">操作数的来源、运算结果的存放位置或有关地址信息</mark>。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q17">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-boss">Q17 · 笔记点名必考！</span> 简述 8 种常用数据寻址方式的基本含义及有效地址 EA 计算方法。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 口诀：<strong>「立直间（3个）、寄寄间（2个）、基变相（3个带加号）」</strong>！</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>寻址方式</th><th>基本含义</th><th>有效地址 EA</th></tr></thead>
+                <tbody>
+                  <tr><td>立即寻址</td><td>形式地址 $A$ 本身就是操作数，无需访存</td><td><span class="cloze">无需计算（操作数为 $A$）</span></td></tr>
+                  <tr><td>直接寻址</td><td>$A$ 直接给出操作数在主存中的真实地址</td><td><span class="cloze">$EA = A$</span></td></tr>
+                  <tr><td>间接寻址</td><td>$A$ 指向的主存单元中存放操作数的有效地址</td><td><span class="cloze">$EA = (A)$</span></td></tr>
+                  <tr><td>寄存器寻址</td><td>操作数直接存放在指令指定的寄存器 $R$ 中，无需访存</td><td><span class="cloze">无需计算（操作数为 $(R)$）</span></td></tr>
+                  <tr><td>寄存器间接寻址</td><td>寄存器 $R$ 中存放操作数在主存中的有效地址</td><td><span class="cloze">$EA = (R)$</span></td></tr>
+                  <tr><td>基址寻址</td><td>基址寄存器 $BR$ 内容与 $A$ 相加</td><td><span class="cloze">$EA = (BR) + A$</span></td></tr>
+                  <tr><td>变址寻址</td><td>变址寄存器 $IX$ 内容与 $A$ 相加</td><td><span class="cloze">$EA = (IX) + A$</span></td></tr>
+                  <tr><td>相对寻址</td><td>程序计数器 $PC$ 当前值与 $A$（偏移量）相加</td><td><span class="cloze">$EA = (PC) + A$</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 板块 D -->
+        <div class="card">
+          <h3>板块 D · CPU 结构与指令周期（Q18 – Q20）</h3>
+
+          <div class="q24-card" data-card-id="q18">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q18 · 选填大户</span> 简述 CPU 中常用寄存器的名称及其主要功能。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 按取指→访存→运算→状态一条线串记：PC/IR（指令线）、MAR/MDR（访存线）、ACC/GPR（运算线）、PSW（状态线）。</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>寄存器名称（缩写）</th><th>主要功能</th></tr></thead>
+                <tbody>
+                  <tr><td><mark class="kw">程序计数器（PC）</mark></td><td>存放<mark class="kw">下一条待执行指令的地址</mark></td></tr>
+                  <tr><td><mark class="kw">指令寄存器（IR）</mark></td><td>存放<mark class="kw">当前正在执行的指令</mark></td></tr>
+                  <tr><td><mark class="kw">存储器地址寄存器（MAR）</mark></td><td>存放<mark class="kw">当前访问的主存单元地址</mark></td></tr>
+                  <tr><td><mark class="kw">存储器数据寄存器（MDR）</mark></td><td>暂存<mark class="kw">从主存读出或即将写入主存的数据</mark></td></tr>
+                  <tr><td><mark class="kw">累加器（ACC）</mark></td><td>存放<mark class="kw">操作数及中间运算结果</mark></td></tr>
+                  <tr><td><mark class="kw">通用寄存器（GPR）</mark></td><td>存放操作数、地址或运算结果</td></tr>
+                  <tr><td><mark class="kw">程序状态字寄存器（PSW）</mark></td><td>保存 <mark class="kw">CPU 的状态信息及有关控制信息</mark>（如进位、溢出、中断允许标志）</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q24-card" data-card-id="q19">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q19</span> 什么是指令周期、机器周期和时钟周期？三者之间有什么关系？</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 嵌套关系：大包中包小（<strong>指令周期 $\supset$ 机器周期 $\supset$ 时钟周期</strong>）。</div>
+            <ol>
+              <li><strong>指令周期</strong>：CPU <mark class="kw">取出并执行一条机器指令</mark>所需的全部时间。</li>
+              <li><strong>机器周期</strong>：完成一个<mark class="kw">相对独立的基本操作</mark>（如一次访存）所需的时间。</li>
+              <li><strong>时钟周期</strong>：计算机时序控制的<mark class="kw">基本时间单位</mark>，等于<mark class="kw">时钟频率的倒数</mark>。</li>
+            </ol>
+            <p><strong>三者关系</strong>：一个<mark class="kw">指令周期包含若干个机器周期</mark>，一个<mark class="kw">机器周期包含若干个时钟周期</mark>。</p>
+          </div>
+
+          <div class="q24-card" data-card-id="q20">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-q">Q20</span> 简述一条机器指令的执行过程中可能包含的四种工作周期，及主要作用。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 口诀：<strong>「取、间、执、中」</strong>—— 取指和执行通常必备，间址和中断按需出现！</div>
+            <ol>
+              <li><mark class="kw">取指周期</mark>：根据 PC 中的地址从主存<mark class="kw">取出指令，并进行指令译码</mark>。</li>
+              <li><mark class="kw">间址周期</mark>：对采用间接寻址方式的指令，进一步<mark class="kw">获得操作数的有效地址</mark>。</li>
+              <li><mark class="kw">执行周期</mark>：根据指令要求完成相应的<mark class="kw">运算、数据传送或程序转移</mark>等操作。</li>
+              <li><mark class="kw">中断周期</mark>：当存在符合响应条件的中断请求时，<mark class="kw">保存断点信息并转入中断服务程序</mark>。</li>
+            </ol>
+            <p><em>（补充采分句：并非所有指令都经过这四种周期，间址周期和中断周期是否出现取决于具体指令及中断情况。）</em></p>
+          </div>
+        </div>
+
+        <!-- 板块 E -->
+        <div class="card">
+          <h3>板块 E · 控制单元与微程序控制器（Q21 – Q24 · 笔记重点圈定！）</h3>
+
+          <div class="q24-card" data-card-id="q21">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-boss">Q21 · 笔记重点</span> 控制单元在安排微操作时序时应遵循哪些原则？</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 口诀：<strong>「先依赖、再并行、守时长」</strong>（三点全中即满分！）。</div>
+            <ol>
+              <li>微操作的<mark class="kw">先后顺序不能随意改变</mark>，应满足<mark class="kw">数据依赖关系</mark>。</li>
+              <li>能够<mark class="kw">并行执行且不存在资源冲突</mark>的微操作，应尽量安排在<mark class="kw">同一节拍</mark>内完成。</li>
+              <li>每个节拍中安排的微操作必须能够在<mark class="kw">规定时间内完成</mark>。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q22">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-boss">Q22 · 笔记点名必考！</span> 简述组合逻辑控制器和微程序控制器的主要区别。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 底层逻辑：组合逻辑=纯硬件连线（极快、复杂难改、无 CM）；微程序=把控制信号存成微指令表（稍慢、规整易改、需 CM）。</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>比较项目</th><th>组合逻辑控制器（硬布线）</th><th>微程序控制器</th></tr></thead>
+                <tbody>
+                  <tr><td>基本原理</td><td>通过<mark class="kw">逻辑电路</mark>产生控制信号</td><td>通过<mark class="kw">读取和执行微指令</mark>产生控制信号</td></tr>
+                  <tr><td>执行速度</td><td>通常<mark class="kw">较快</mark></td><td>通常<mark class="kw">相对较慢</mark>（需访控存 CM）</td></tr>
+                  <tr><td>设计复杂程度</td><td>指令复杂时<mark class="kw">较高</mark></td><td><mark class="kw">相对规整</mark></td></tr>
+                  <tr><td>修改与扩展</td><td><mark class="kw">较困难</mark></td><td><mark class="kw">相对容易</mark></td></tr>
+                  <tr><td>控制存储器（CM）</td><td><mark class="kw">不需要</mark>专门的控制存储器</td><td><mark class="kw">需要</mark>控制存储器（CM）</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="q24-card" data-card-id="q23">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-boss">Q23 · 笔记重点</span> 简述微程序控制器的主要组成及各部分功能。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 类比记忆法：把主存三件套（主存、MAR、MDR）全加个 <code>C</code>（Control）就是 <strong>CM、CMAR、CMDR</strong>，再加两个“形成/产生部件”！</div>
+            <ol>
+              <li><mark class="kw">控制存储器（CM）</mark>：用于存放<mark class="kw">微程序</mark>（只读存储器 ROM）。</li>
+              <li><mark class="kw">微地址寄存器（CMAR）</mark>：存放<mark class="kw">将要访问的微指令地址</mark>。</li>
+              <li><mark class="kw">微指令寄存器（CMDR）</mark>：暂存<mark class="kw">从控制存储器中读出的微指令</mark>。</li>
+              <li><mark class="kw">微地址形成部件</mark>：根据操作码、微指令和状态信息等<mark class="kw">形成下一条微指令的地址</mark>。</li>
+              <li><mark class="kw">微命令产生部件</mark>：根据微指令的操作控制字段<mark class="kw">产生相应的微操作命令</mark>。</li>
+            </ol>
+          </div>
+
+          <div class="q24-card" data-card-id="q24">
+            <div class="q24-head">
+              <div class="q24-title"><span class="tag tag-boss">Q24 · 笔记重点</span> 简述微程序控制器执行一条机器指令的基本过程。</div>
+              <button class="master-btn">标记已背熟</button>
+            </div>
+            <div class="logic-line">💡 6 步流水线闭环：<strong>取指令入 IR → OP 译入口地址 → 控存取微指令 → 发微命令 → 算下条微地址循环 → 回取指微程序</strong>。</div>
+            <ol>
+              <li><mark class="kw">取出机器指令</mark>并存入指令寄存器（IR）。</li>
+              <li>根据<mark class="kw">指令操作码</mark>确定相应微程序的<mark class="kw">入口地址</mark>。</li>
+              <li>从<mark class="kw">控制存储器（CM）中取出微指令</mark>。</li>
+              <li>根据微指令产生相应的<mark class="kw">微操作命令</mark>。</li>
+              <li><mark class="kw">形成下一条微指令的地址</mark>，并继续执行微指令序列。</li>
+              <li>微程序执行完毕后，<mark class="kw">转入取指微程序</mark>或其他相应微程序。</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 模块 7 ===================== -->
+      <section class="module-section" id="mod7">
+        <div class="module-header">
+          <div class="module-kicker">DAY 3 · 模块 7（预计 90 分钟 · 考前绝杀闭环）</div>
+          <h2>8 大易混概念对比 + 高频选填 45 问自测 + 考前 30 分钟速刷</h2>
+          <div class="module-meta">
+            <span>🎯 覆盖：选择 15 分 + 填空 15 分防坑全清扫 + 12/30 进场前终极清单</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>7.1 考场 8 大“双胞胎易混概念”速查防坑表</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>易混组</th><th>核心区别（一针见血版）</th><th>最常出的选择/填空坑</th></tr></thead>
+              <tbody>
+                <tr><td>1. SRAM vs DRAM</td><td>双稳态触发器（不刷新、快、贵→Cache）vs 电容电荷（需刷新、慢、便宜→主存）</td><td>“需要周期性刷新的是 <strong>DRAM</strong>；用于 Cache 的是 <strong>SRAM</strong>”</td></tr>
+                <tr><td>2. 统一编址 vs 独立编址</td><td>共用主存地址+访存指令 vs 独立地址+专用 I/O 指令</td><td>“不占用主存地址空间的是 <strong>独立编址</strong>”</td></tr>
+                <tr><td>3. 组合逻辑 vs 微程序</td><td>逻辑电路（快、难改、无 CM）vs 控存微指令（较慢、易改、有 CM）</td><td>“需要控制存储器 CM 的是 <strong>微程序控制器</strong>”</td></tr>
+                <tr><td>4. 原/反/补/移码</td><td>原反有两个 0、补移 0 唯一；8 位补码 <code>-128~+127</code>；移码=补码符取反</td><td>“8 位补码最小真值是 <strong>-128</strong>；补码定点小数最小是 <strong>-1</strong>”</td></tr>
+                <tr><td>5. 基址 vs 变址 vs 相对</td><td>$BR$ 由 OS 管；$IX$ 由用户改（数组）；$PC+A$ 便于程序浮动</td><td>“处理数组选 <strong>变址</strong>；程序浮动选 <strong>相对</strong>；最快 <strong>立即</strong>；最慢 <strong>间接</strong>”</td></tr>
+                <tr><td>6. 字传送 vs 块传送</td><td>CPU ↔ Cache 一次传<strong>一个字</strong>；Cache ↔ 主存一次传<strong>整个字块</strong></td><td>“未命中时调入 Cache 的是该字所在的<strong>整个主存块</strong>”</td></tr>
+                <tr><td>7. 流水线 3 指标</td><td>$T_p$ 单位是条/s（$1\text{s}=10^9\text{ns}$）；$S_p = \frac{nm}{m+n-1}$；$E = S_p / m$</td><td>“最大吞吐率 $T_{p\max} = 1/\Delta t$，与指令数 $n$ 无关”</td></tr>
+                <tr><td>8. 响应优先级 vs 处理优先级</td><td>硬件排队定<strong>响应</strong>顺序；中断屏蔽字（1 越多越高）定<strong>处理</strong>顺序</td><td>“屏蔽字某位为 <strong>1</strong> 表示屏蔽，为 <strong>0</strong> 表示允许打断”</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>7.2 高频选择 &amp; 填空 45 问交互自测（15 选择 + 30 填空）</h3>
+          <div class="q-filter-bar">
+            <strong id="quizStat">已掌握 0 / 45 题</strong>
+            <button class="tool-btn" id="btnOpenAllQuiz">展开全部答案</button>
+            <button class="tool-btn" id="btnCloseAllQuiz">隐藏全部答案</button>
+            <button class="tool-btn" id="btnFilterQuiz">仅看未掌握题</button>
+          </div>
+
+          <h4>Part A · 高频选择题 15 题（覆盖每章核心坑）</h4>
+          <div class="quiz-item" data-card-id="qz1"><div class="quiz-q">1. 冯·诺依曼计算机中指令和数据均以二进制形式存放在存储器中，CPU 区分它们的依据是（ ）。 A. 指令操作码的译码结果 B. 指令周期的不同阶段 C. 指令和数据所在的存储单元 D. 数据的二进制编码</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B</strong>。取指周期从主存取出的信息流流向 IR 当作指令；执行周期取出的信息流流向运算器当作数据。</div></div>
+          <div class="quiz-item" data-card-id="qz2"><div class="quiz-q">2. 集中式总线判优控制中，对电路故障最敏感、且设备离控制器越近优先级越高的是（ ）。 A. 链式查询 B. 计数器定时查询 C. 独立请求 D. 分布式判优</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：A（链式查询）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz3"><div class="quiz-q">3. 下列存储器中，需要周期性刷新以防信息丢失的是（ ）。 A. SRAM B. DRAM C. ROM D. Cache</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B（DRAM）</strong>，因为其靠电容电荷存储信息，电容会漏电。</div></div>
+          <div class="quiz-item" data-card-id="qz4"><div class="quiz-q">4. Cache 与主存之间的映射方式中，冲突概率最低但硬件实现最复杂的是（ ）。 A. 直接映射 B. 组相联映射 C. 全相联映射 D. 段页式映射</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：C（全相联映射）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz5"><div class="quiz-q">5. I/O 端口编址方式中，不占用主存地址空间、但需要专门的 I/O 指令进行访问的是（ ）。 A. 统一编址 B. 独立编址 C. 混合编址 D. 直接寻址</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B（独立编址）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz6"><div class="quiz-q">6. 最适合高速、大批量外设与主存数据传送，且 CPU 参与程度最低的 I/O 方式是（ ）。 A. 程序查询 B. 程序中断 C. DMA 方式 D. 轮询方式</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：C（DMA 方式）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz7"><div class="quiz-q">7. 设字长为 8 位（含 1 位符号位），下列编码中真值 0 的表示唯一的是（ ）。 A. 原码和反码 B. 原码和补码 C. 补码和移码 D. 反码和移码</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：C（补码和移码）</strong>。原码与反码均有 +0 和 -0 两种表示。</div></div>
+          <div class="quiz-item" data-card-id="qz8"><div class="quiz-q">8. 浮点数表示中，若字长固定，增加阶码位数、减少尾数位数，则（ ）。 A. 范围扩大、精度提高 B. 范围扩大、精度降低 C. 范围缩小、精度提高 D. 范围缩小、精度降低</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B（范围扩大、精度降低）</strong>。阶码定范围，尾数定精度。</div></div>
+          <div class="quiz-item" data-card-id="qz9"><div class="quiz-q">9. 浮点加减运算在对阶时，应遵循的原则是（ ）。 A. 大阶向小阶看齐，尾数左移 B. 小阶向大阶看齐，尾数右移 C. 小阶向大阶看齐，尾数左移 D. 任意对阶均可</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B（小阶向大阶看齐，尾数右移）</strong>，仅丢弃最低位，不会挤掉最高有效位。</div></div>
+          <div class="quiz-item" data-card-id="qz10"><div class="quiz-q">10. 用双符号位补码表示浮点数阶码和尾数时，若尾数相加结果为 <code>01.0010</code>，则（ ）。 A. 发生真溢出必须停机 B. 需左规，阶码减 1 C. 需右规，阶码加 1 D. 阶码下溢置零</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：C（需右规，阶码加 1）</strong>。浮点运算中尾数双符号位不等不算真溢出，右规即可；只有<strong>阶码</strong>双符号位为 <code>01</code> 才是上溢。</div></div>
+          <div class="quiz-item" data-card-id="qz11"><div class="quiz-q">11. 原码定点小数加减交替除法中，判断除法是否发生溢出的依据是（ ）。 A. 最终余数为负 B. 第一次上商为 1 C. 第一次上商为 0 D. 商符为 1</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B（第一次上商为 1）</strong>，代表 $|x| \ge |y|$，商 $\ge 1$ 溢出。</div></div>
+          <div class="quiz-item" data-card-id="qz12"><div class="quiz-q">12. 下列寻址方式中，最便于用户编制处理数组循环程序的是（ ）。 A. 立即寻址 B. 间接寻址 C. 变址寻址 D. 相对寻址</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：C（变址寻址）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz13"><div class="quiz-q">13. 存放下一条待执行指令地址的寄存器是（ ）。 A. IR B. PC C. MAR D. PSW</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B（PC，程序计数器）</strong>；IR 存当前正在执行的指令。</div></div>
+          <div class="quiz-item" data-card-id="qz14"><div class="quiz-q">14. 在指令周期的四种工作周期中，属于间接寻址指令特有的是（ ）。 A. 取指周期 B. 间址周期 C. 执行周期 D. 中断周期</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：B（间址周期）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz15"><div class="quiz-q">15. 与组合逻辑控制器相比，微程序控制器的突出优点是（ ）。 A. 执行速度更快 B. 不需要控制存储器 C. 设计规整，易于修改和扩展指令集 D. 硬件绝对零开销</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：C（设计规整，易于修改和扩展）</strong>。</div></div>
+
+          <h4>Part B · 高频填空题 30 题（精准封堵全部 15 分填空空位！）</h4>
+          <div class="quiz-item" data-card-id="qz16"><div class="quiz-q">16. 计算机五大部件包括运算器、控制器、________、输入设备和输出设备；其中运算器和控制器合称 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：存储器；CPU（中央处理器）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz17"><div class="quiz-q">17. 按传送信息类型，系统总线分为数据总线、地址总线和 ________ 总线；其中 ________ 总线通常是双向的。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：控制；数据</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz18"><div class="quiz-q">18. 集中式总线判优控制有链式查询、________ 和独立请求三种方式；其中响应速度最快的是 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：计数器定时查询；独立请求方式</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz19"><div class="quiz-q">19. 多级存储层次结构由 Cache、主存和辅存构成，其主要作用是缓解速度、________ 和 ________ 之间的矛盾。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：容量；成本</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz20"><div class="quiz-q">20. 欲对 $n$ 位信息配置具有纠一位错能力的汉明码，需增设 $k$ 位检测位，应满足关系式 ________；当 $n=8$ 时，$k=$ ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$2^k \ge n + k + 1$；4</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz21"><div class="quiz-q">21. 汉明码中检测位 $C_i$ 安插在代码的第 ________ 位上（写前四个位置）。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：1, 2, 4, 8（即 $2^{i-1}$ 位）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz22"><div class="quiz-q">22. Cache 访问命中时，CPU 与 Cache 之间一次传送一个 ________；未命中时，Cache 与主存之间一次传送整个 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：字；字块（主存块）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz23"><div class="quiz-q">23. Cache 命中率 $h$ 主要与 Cache 的 ________ 和 ________ 有关。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：容量；块长</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz24"><div class="quiz-q">24. Cache-主存系统的访问效率公式为 $e =$ ________ $\times 100\%$。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$t_c / t_a$（访问 Cache 的时间 / 平均访问时间）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz25"><div class="quiz-q">25. 存放当前访问主存单元地址的寄存器是 ________，暂存主存读出/写入数据的寄存器是 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：MAR；MDR</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz26"><div class="quiz-q">26. 8 位机器数（含 1 位符号位）表示整数时，原码真值范围为 ________，补码真值范围为 ________，无符号数范围为 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$-127 \sim +127$；$-128 \sim +127$；$0 \sim 255$</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz27"><div class="quiz-q">27. 8 位定点小数（1 符 + 7 数值）补码的真值范围是 ________，其中代码 <code>1.0000000</code> 代表真值 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$-1 \sim +(1 - 2^{-7})$；$-1$</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz28"><div class="quiz-q">28. 已知 $[x]_\text{补} = 1,0110$，则其移码 $[x]_\text{移} =$ ________；求 $[-x]_\text{补}$ 的规则是 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：<code>0,0110</code>（符号位取反）；连同符号位按位取反、末位加 1</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz29"><div class="quiz-q">29. 浮点数 $N = S \times r^j$ 中，决定表示范围的是 ________，决定表示精度的是 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：阶码（位数）；尾数（有效位数）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz30"><div class="quiz-q">30. 二进制补码尾数规格化的判定标准是：符号位与最高数值位 ________，即正数形如 <code>0.1...</code>，负数形如 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：相异；<code>1.0...</code></strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz31"><div class="quiz-q">31. 原码一位乘法中，符号位由两数符号位 ________ 得到，若数值位为 $n$ 位，则需加 ________ 次、逻辑右移 ________ 次。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：异或；$n$；$n$</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz32"><div class="quiz-q">32. 原码加减交替除法中，$n$ 位数值小数需上商 ________ 次、左移 ________ 次；若最终余数为负，需 ________ 恢复余数。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$n+1$；$n$；加 $[y^*]_\text{补}$（加回除数）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz33"><div class="quiz-q">33. 浮点加减运算双符号位判阶码溢出时，阶码双符号位为 <code>01</code> 表示 ________，为 <code>10</code> 表示 ________（按机器零处理）。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：上溢；下溢</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz34"><div class="quiz-q">34. 机器指令通常由 ________ 和 ________ 两大部分组成。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：操作码；地址码</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz35"><div class="quiz-q">35. 基址寻址的有效地址 $EA =$ ________，变址寻址 $EA =$ ________，相对寻址 $EA =$ ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$(BR)+A$；$(IX)+A$；$(PC)+A$</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz36"><div class="quiz-q">36. 一次间址的有效地址 $EA =$ ________，寄存器间接寻址 $EA =$ ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$(A)$；$(R)$</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz37"><div class="quiz-q">37. 某机有 97 种操作（定长操作码），则操作码字段 OP 至少需要 ________ 位；有 6 种寻址方式，则寻址特征 M 至少需要 ________ 位。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：7；3</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz38"><div class="quiz-q">38. 某机存储字长 16 位，则一次间址的最大寻址范围是 ________，多次间址的最大寻址范围是 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$2^{16}$；$2^{15}$</strong>（最高位作间址标志）。</div></div>
+          <div class="quiz-item" data-card-id="qz39"><div class="quiz-q">39. 六种寻址方式中，执行时间最短的是 ________，执行时间最长的是 ________，最利于程序浮动的是 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：立即寻址；间接寻址；相对寻址</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz40"><div class="quiz-q">40. 保存 CPU 状态信息及控制标志的寄存器是 ________；存放当前正在执行指令的寄存器是 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：PSW（程序状态字寄存器）；IR（指令寄存器）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz41"><div class="quiz-q">41. 时钟周期等于 ________ 的倒数；一个指令周期包含若干个 ________，后者包含若干个时钟周期。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：时钟频率；机器周期</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz42"><div class="quiz-q">42. $m$ 段等长流水线（每段 $\Delta t$）连续执行 $n$ 条指令，总时间 $T =$ ________，最大吞吐率 $T_{p\max} =$ ________，加速比 $S_p =$ ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：$(m+n-1)\Delta t$；$1/\Delta t$；$\frac{mn}{m+n-1}$</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz43"><div class="quiz-q">43. 一条机器指令的执行过程可能包含取指周期、________、执行周期和 ________ 四种工作周期。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：间址周期；中断周期</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz44"><div class="quiz-q">44. 微程序控制器中，用于存放全部微程序的部件叫 ________（简称 ________）；存放将要访问微指令地址的叫 ________。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：控制存储器；CM；微地址寄存器（CMAR）</strong>。</div></div>
+          <div class="quiz-item" data-card-id="qz45"><div class="quiz-q">45. 安排微操作时序的三条原则是：满足 ________ 关系、无冲突尽量 ________ 执行、每拍微操作在 ________ 内完成。</div><div class="quiz-actions"><button class="tool-btn quiz-toggle-btn">揭晓答案</button><button class="tool-btn quiz-master-btn">标记已掌握</button></div><div class="quiz-ans"><strong>答案：数据依赖；并行；规定时间</strong>。</div></div>
+        </div>
+
+        <div class="card">
+          <h3>7.3 12 月 30 日考前 30 分钟进场极速复盘清单（A107 决胜版）</h3>
+          <div class="box box-amber">
+            <div class="box-title">🟡 进考场前最后扫一眼这 6 条，稳破 85+ 冲 90+！</div>
+            <ol>
+              <li><strong>带齐物品</strong>：学生证/身份证 + 黑笔 + <strong>普通/科学计算器（无编程无存储）</strong>；</li>
+              <li><strong>乘除格式 3 秒核对</strong>：原码一位乘（<code>加 n 次、右移 n 次</code>，三列 <code>部分积|乘数|说明</code>，末位下划线，用计算器 $X\cdot Y$ 验算）；原码加减交替除（<code>上商 n+1 次、左移 n 次</code>，首位商 1 溢出，末余为负必加 $[y^*]_\text{补}$ 恢复，用 $X\cdot 2^n = QY + R$ 验算）；</li>
+              <li><strong>浮点五步防漏</strong>：双符号位对阶（小向大，负数算术右移补 <code>1</code>）$\to$ 求和 $\to$ 规格化（<code>01/10</code> 右规阶+1；<code>00.0/11.1</code> 左规阶-1）$\to$ 舍入 $\to$ 阶码双符判溢（<code>01</code> 上溢，<code>10</code> 下溢）；</li>
+              <li><strong>汉明码 + Cache</strong>：$2^k \ge n+k+1$，偶校验异或为 0，$P_4P_2P_1$（或 $P_8P_4P_2P_1$）直指错位；Cache 三段相加必等于主存地址总位数，注意按字节 vs 按字编址；</li>
+              <li><strong>寻址 + 流水线</strong>：8 种 EA（立即/直/间/寄/寄间/基/变/相）滚瓜烂熟；流水线吞吐率别忘 $\text{ns}\to\text{s}$ 乘 $10^{-9}$，用 $E = S_p/m$ 秒验算；</li>
+              <li><strong>简答 5 题（30 分）</strong>：分点作答（(1)(2)(3)），把琥珀关键词亮在每点最前面，优先确保 Q17（8种EA）、Q22（组合逻辑vs微程序）、Q4/Q6/Q8/Q10/Q23/Q24 一字不落！</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <nav class="pager" aria-label="模块切换">
+        <button class="pager-btn" id="btnPrevMod">← 上一模块</button>
+        <button class="pager-btn" id="btnNextMod">下一模块 →</button>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
