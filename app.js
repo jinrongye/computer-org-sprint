@@ -157,9 +157,18 @@
     updateProgress();
     updateMasteryUI();
 
-    // Support URL hash jump e.g. #mod3
+    // Support URL hash jump e.g. #mod3 or #sec-1-2
     const hashId = (location.hash || "").replace("#", "");
-    switchModule(moduleIds.includes(hashId) ? hashId : state.activeModule, false);
+    if (moduleIds.includes(hashId)) {
+      switchModule(hashId, false);
+    } else if (hashId) {
+      const targetEl = document.getElementById(hashId);
+      const parentMod = targetEl?.closest(".module-section");
+      switchModule(parentMod ? parentMod.id : state.activeModule, false);
+      if (targetEl) setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth" }), 60);
+    } else {
+      switchModule(state.activeModule, false);
+    }
 
     // 3. Topbar buttons
     document.getElementById("btnMenu")?.addEventListener("click", () => {
